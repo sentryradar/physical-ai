@@ -1820,3 +1820,16 @@ tr:last-child td {
 [data-theme="dark"] .badge--phys-worldmodel { color: #c084fc; background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.32); }
 .badge--phys-uav { color: #0f766e; background: rgba(15, 118, 110, 0.09); border-color: rgba(15, 118, 110, 0.26); }
 [data-theme="dark"] .badge--phys-uav { color: #2dd4bf; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+
+.badge--region-kr { color: #0f766e; background: rgba(15, 118, 110, 0.09); border-color: rgba(15, 118, 110, 0.26); }
+[data-theme="dark"] .badge--region-kr { color: #2dd4bf; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
+.badge--region-global { color: #475569; background: rgba(71, 85, 105, 0.09); border-color: rgba(71, 85, 105, 0.24); }
+[data-theme="dark"] .badge--region-global { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); }
+
+.archive-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}

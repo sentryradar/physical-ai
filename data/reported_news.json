@@ -103,6 +103,22 @@
       "published_date": "2026-11-30",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeXo5QTQ4S0JJcnNaTW9kZV9oTzkxajZMVFpRWkN5ZWxRZVZBRnl4cGZyaVkycXJIbEVvbXFmVHJhNzZya3dRbUlNVVZmUzZLNXVEcmxnNFVVbjdFSG5VT3hvaWk4bGExaWR2R19ZVGFoQ09hR01rMWpMUmMxSUxJMnhGWU5hNnY2MGxfbHpBam9QQ2lrTXBEU0lZcUtuVmhxWXJQMEhQS2kyMkNYaGNReHYzMA?oc=5",
       "recorded_at": "2026-12-24T19:22:29.543987+00:00"
+    },
+    "2026-12-24-CHINA-HUMANOID-AUTO-FACTORY": {
+      "story_key": "CHINA-HUMANOID-AUTO-PARTS-FACTORY",
+      "domain": "휴머노이드",
+      "title": "중국 휴머노이드 로봇, 자동차 부품 공장 투입",
+      "published_date": "2026-12-24",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MTXltVW5DOVZMNXp3ampxRzk2TEhJd3lzMDdfc2hqVnJEQ04tV3ZyVkpNS2p6eXFHeVY3M3o3Y2FtX25vZ1VIOE5wNEFBTTVJbTZOejVB?oc=5",
+      "recorded_at": "2026-12-24T23:28:13.711133+00:00"
+    },
+    "2026-12-23-DAEGU-MOTIE-PHYSICAL-AI-MOU": {
+      "story_key": "DAEGU-MOTIE-PHYSICAL-AI-HUMANOID-MOU",
+      "domain": "휴머노이드",
+      "title": "대구시·산업부, 피지컬 AI·휴머노이드 생태계 구축 MOU 체결",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5raWVMVExwU1RIQWtsVGxMeHE5QXc2bFpoRTZEUnU2RGk5SGo4dktXSXBiUXZJb2FvcF9EVUhkN0U2R2NxbUpQUWhUUGdldw?oc=5",
+      "recorded_at": "2026-12-24T23:28:13.711133+00:00"
     }
   },
   "seen_urls": {
@@ -234,6 +250,8 @@
     "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTVBJa2g4T1RZOXVuY3phU1ZicmlpM0kzUTdjNlBrMmtNZ29aNlBxZzNwQWkzam9WNVB6MGFwV2tERnA5WWNhWE9ZaWtKaV9JMDdpWHBKRjUyU2ZKU2lEN2R4U29ZQlo3T3g1cndpLUNqZXFhclphYzdyN0thaXM5WXl4UnN2eGZiUXd4SXdUenppTXNRTU1CV3RURnEyT05XUFRNUWFiMGNwN0QzYjVtS1Zoc24zcV9lWHV2eDZQckJwb2ZpS3g0OG9VMnpJaHJt?oc=5": "2026-12-24T19:22:29.543987+00:00",
     "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBSNDA5cTRRMVBkc1NMMDRCNWdGNXFEcl9Xak54Y05fTzNZZVdIYWx6cGF2Qy1rSkxEdjB1NjVibWNORDVYQkFfV3hTRDdEd3RTUHhJcXNPSFFhd1U?oc=5": "2026-12-24T19:22:29.543987+00:00",
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DNkE1VEpaWW5WRkJXWVVMU1BRTTJGRjdBRDV0R3ROcm51bGp0eWV2ZkFLVm5FWWVxQ25mdWtxMTZZUVNNdUxpdnA2d09uRVJVeDg1ei00ZVllSG5qWUxLbtIBYEFVX3lxTE1DNkE1VEpaWW5WRkJXWVVMU1BRTTJGRjdBRDV0R3ROcm51bGp0eWV2ZkFLVm5FWWVxQ25mdWtxMTZZUVNNdUxpdnA2d09uRVJVeDg1ei00ZVllSG5qWUxLbg?oc=5": "2026-12-24T21:23:27.588474+00:00",
-    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XbVY2MnpUUDY2V3lYOWVwc1hTazlhZVp2WWRGY2h1TzRjRGswRVVyX2JJbHpGR19UOXR0ekFLQ0g4bDlOUzVpRXZiNUhZVk4tUjdubURR?oc=5": "2026-12-24T21:23:27.588474+00:00"
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5XbVY2MnpUUDY2V3lYOWVwc1hTazlhZVp2WWRGY2h1TzRjRGswRVVyX2JJbHpGR19UOXR0ekFLQ0g4bDlOUzVpRXZiNUhZVk4tUjdubURR?oc=5": "2026-12-24T21:23:27.588474+00:00",
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MTXltVW5DOVZMNXp3ampxRzk2TEhJd3lzMDdfc2hqVnJEQ04tV3ZyVkpNS2p6eXFHeVY3M3o3Y2FtX25vZ1VIOE5wNEFBTTVJbTZOejVB?oc=5": "2026-12-24T23:28:13.711133+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5raWVMVExwU1RIQWtsVGxMeHE5QXc2bFpoRTZEUnU2RGk5SGo4dktXSXBiUXZJb2FvcF9EVUhkN0U2R2NxbUpQUWhUUGdldw?oc=5": "2026-12-24T23:28:13.711133+00:00"
   }
 }

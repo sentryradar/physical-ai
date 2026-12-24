@@ -134,6 +134,51 @@
       "source_name": "TechCrunch",
       "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaF9YTVFDUWFtREF5REtNTU1LclV2MXZtaGhaOGZ2Z2kzS0ZKUlZkc085bVB2cXZLNjNHRkNIV2tQcFlxZVpqdDBqcXdpUEMzV0NnTlZSeDVUaVViNElXRDcxSEoyWGRHRUpneE44Tzl6X3poWjVWbXgtYjVMYWRzUlZfdTRnNDUzTmFKX1oxdzZFVTJkUTVmVnh6d1RoTTI1eHc?oc=5",
       "is_followup": false
+    },
+    {
+      "id": "20261217-TESLA-CYBERCAB-TEXAS-CRASH",
+      "title": "테슬라 사이버캡 텍사스 사고 발생 및 로보택시 확대 속 안전 검증 부각",
+      "original_title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+      "date": "2026-12-17",
+      "domain": "자율주행",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "안전규제",
+      "summary": "테슬라(Tesla)의 자율주행 로보택시 사이버캡(Cybercab)이 미국 텍사스주에서 사고를 겪었다고 테크크런치(TechCrunch)가 보도했습니다. 이번 사고는 테슬라가 로보택시 서비스 확대를 추진하는 시점에 발생한 것으로 전해졌습니다. 구체적인 사고 원인과 인명 피해 여부 등은 제공된 정보에서 확인되지 않았습니다. 자율주행 상용화 확대 과정에서 실도로 안전성과 사고 대응 체계에 대한 검증이 중요하게 부각되고 있습니다.",
+      "takeaway": "로보택시 서비스 지역 확대와 맞물려 실도로 사고 데이터 공개 및 안전 규제 당국의 검증 절차가 상용화 속도를 좌우할 핵심 변수입니다.",
+      "source_name": "TechCrunch",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOXdfeWFqWnp3ejZWR0NHczVnaHFnNnNMQm1GdDVjR0pWekhtX01hLTZNb1IzMC1ZS191TVJZSTNob284RWVScFNDZFlCcGFMNlNZdjc2QlJTeDdYLUplVms4YVZzZGJYX3BqYXVFc2dKWTVKQV9BaUZrMTk2R2U2OHk0ZDl6M2cxU3U0ZTh4WTJiek84QllKcVpB?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261216-PHYSICAL-INTELLIGENCE-15B-NEW-MODEL",
+      "title": "피지컬 인텔리전스, 15억 달러 투자 유치 후 신규 모델 공개",
+      "original_title": "Physical Intelligence launches new model after raising $1.5 billion in new round, source says",
+      "date": "2026-12-16",
+      "domain": "월드모델",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "투자",
+      "summary": "피지컬 인텔리전스(Physical Intelligence)가 신규 투자 라운드에서 15억 달러를 조달한 뒤 새로운 모델을 출시했다고 로이터(Reuters)가 소식통을 인용해 보도했습니다. 로봇 파운데이션 모델 분야의 대규모 자본 유입과 신모델 공개가 동시에 이뤄진 사례입니다. 신규 모델의 구체적인 성능 지표나 투자 참여사 명단은 제공된 자료에 포함되지 않았습니다. 향후 실제 로봇 하드웨어 적용 및 상용화 검증 결과가 주목됩니다.",
+      "takeaway": "피지컬 AI 파운데이션 모델 개발사에 15억 달러 규모의 대형 투자가 이어지며 모델 고도화 경쟁이 가속화되고 있습니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLWp3NTdWWHo3N0YzY0RZcEJEZE5kZWRLcUh2OG5EcGFzSUhHY2l0LXRQV3RsVFFLdlJzLTdtSGRNU1JveU0xdEM1TTA5bzFoTWIzTGVKWHlyM1hQT0NBV3dFRFhUTDQtQldsdFk5alJVYmcwRlBzS1FBVnJldktfV2JUVF9HTUVOQjBNSFhrQ2xqLTIyejcyaXJlaTJ6WDk3VUZGUnZMSVo5OF9QeS1LcTlpRG81NzA0b0thX3hPOA?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261208-OMAI-VLX-DECIDE-LAUNCH",
+      "title": "오마이, 피지컬 AI 실시간 의사결정 모델 VLX-Decide 공개",
+      "original_title": "OmAI Introduces VLX-Decide, Redefining Real-Time Decision-Making for Physical AI",
+      "date": "2026-12-08",
+      "domain": "월드모델",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "제품출시",
+      "summary": "오마이(OmAI)가 피지컬 AI의 실시간 의사결정을 겨냥한 신규 모델 VLX-Decide를 공개했다고 로이터(Reuters)가 보도했습니다. 해당 모델은 물리적 환경에서 실시간으로 판단을 수행하는 피지컬 AI 역량을 목표로 제시되었습니다. 구체적인 벤치마크 수치나 상용 고객사 적용 일정 등은 제공된 정보에서 확인되지 않았습니다. 실제 로봇 및 무인이동체 현장에서의 지연 시간과 안정성 검증이 남아 있습니다.",
+      "takeaway": "피지컬 AI 경쟁이 단순 인지와 생성을 넘어 현장 실시간 의사결정 최적화 영역으로 확장되고 있습니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUlZZR3JOU21mMEsyZExBUXFuODBtTnJnUmtIZE1RVElwUlFvRS00WEhvV0s4a2FZM2VDakZmaEhSRkplTE13NjJ2aHVNeDdPYmpKaVhyQ1hXeDgtNWtSS1llMUk3ZkVZTm9nVVJUSUp2Tm1hWXFwRWphMjR2TnRLWXVGVnpsQTJfeHdZUldVQ0JyQmhhNVFKNU5yZw?oc=5",
+      "is_followup": false
     }
   ]
 }

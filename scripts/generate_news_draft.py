@@ -592,6 +592,16 @@ def _extract_feed_entries(root: ET.Element) -> list[tuple[str, str, str | None, 
     return records
 
 
+def _month_bounds(target_month: str) -> tuple[str, str]:
+    year, month = map(int, target_month.split("-"))
+    start = f"{year:04d}-{month:02d}-01"
+    if month == 12:
+        end = f"{year + 1:04d}-01-01"
+    else:
+        end = f"{year:04d}-{month + 1:02d}-01"
+    return start, end
+
+
 def _gn_url(query: str, loc: str = "hl=en-US&gl=US&ceid=US:en") -> str:
     return f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&{loc}"
 
@@ -600,29 +610,41 @@ def collect_candidates(
     lookback_days: int,
     reported_map: dict[str, Any],
     seen_urls: dict[str, Any],
+    target_month: str = "",
 ) -> list[dict[str, str]]:
-    gn_days = max(lookback_days, 3)
-    gn_wide = max(lookback_days, 7)
     tier_sites = (
         "(site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:ft.com "
         "OR site:cnbc.com OR site:techcrunch.com OR site:theverge.com "
         "OR site:arstechnica.com OR site:spectrum.ieee.org OR site:therobotreport.com)"
     )
-    feeds = [
-        ("Google News Humanoid", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\") {tier_sites} when:{gn_days}d")),
-        ("Google News Autonomous", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"self-driving\" OR \"autonomous vehicle\") {tier_sites} when:{gn_days}d")),
-        ("Google News Industrial Robotics", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR \"warehouse robot\") {tier_sites} when:{gn_wide}d")),
-        ("Google News World Model", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"Nvidia Isaac\" OR \"Nvidia Cosmos\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"embodied AI\") {tier_sites} when:{gn_wide}d")),
-        ("Google News Drones/UAV", _gn_url(f"(\"autonomous drone\" OR \"delivery drone\" OR eVTOL OR \"unmanned aerial\") {tier_sites} when:{gn_wide}d")),
-        ("Google News KR Physical AI", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 산업로봇 OR 월드모델 OR 드론) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) when:{gn_days}d", "hl=ko&gl=KR&ceid=KR:ko")),
-        ("Nvidia Newsroom", "https://nvidianews.nvidia.com/releases.xml"),
-        ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
-        ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
-        ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
-        ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
-        ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
-        ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
-    ]
+    if target_month:
+        start_str, end_str = _month_bounds(target_month)
+        feeds = [
+            ("Google News Humanoid Backfill", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\") {tier_sites} after:{start_str} before:{end_str}")),
+            ("Google News Autonomous Backfill", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"self-driving\" OR \"autonomous vehicle\") {tier_sites} after:{start_str} before:{end_str}")),
+            ("Google News Industrial Robotics Backfill", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR \"warehouse robot\") {tier_sites} after:{start_str} before:{end_str}")),
+            ("Google News World Model Backfill", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"Nvidia Isaac\" OR \"Nvidia Cosmos\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"embodied AI\") {tier_sites} after:{start_str} before:{end_str}")),
+            ("Google News Drones/UAV Backfill", _gn_url(f"(\"autonomous drone\" OR \"delivery drone\" OR eVTOL OR \"unmanned aerial\") {tier_sites} after:{start_str} before:{end_str}")),
+            ("Google News KR Physical AI Backfill", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 산업로봇 OR 월드모델 OR 드론) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{start_str} before:{end_str}", "hl=ko&gl=KR&ceid=KR:ko")),
+        ]
+    else:
+        gn_days = max(lookback_days, 3)
+        gn_wide = max(lookback_days, 7)
+        feeds = [
+            ("Google News Humanoid", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\") {tier_sites} when:{gn_days}d")),
+            ("Google News Autonomous", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"self-driving\" OR \"autonomous vehicle\") {tier_sites} when:{gn_days}d")),
+            ("Google News Industrial Robotics", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR \"warehouse robot\") {tier_sites} when:{gn_wide}d")),
+            ("Google News World Model", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"Nvidia Isaac\" OR \"Nvidia Cosmos\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"embodied AI\") {tier_sites} when:{gn_wide}d")),
+            ("Google News Drones/UAV", _gn_url(f"(\"autonomous drone\" OR \"delivery drone\" OR eVTOL OR \"unmanned aerial\") {tier_sites} when:{gn_wide}d")),
+            ("Google News KR Physical AI", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 산업로봇 OR 월드모델 OR 드론) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) when:{gn_days}d", "hl=ko&gl=KR&ceid=KR:ko")),
+            ("Nvidia Newsroom", "https://nvidianews.nvidia.com/releases.xml"),
+            ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+            ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+            ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
+            ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
+            ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
+            ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
+        ]
     reported_source_urls = {
         str(entry.get("source_url", "")).strip()
         for entry in reported_map.values()
@@ -646,7 +668,10 @@ def collect_candidates(
                 if not title or not link or link in batch_urls or link in reported_source_urls or link in seen_urls:
                     continue
                 pub_dt = parse_rss_pubdate(raw_date)
-                if pub_dt is not None and pub_dt < cutoff_dt:
+                if target_month:
+                    if pub_dt is not None and not pub_dt.strftime("%Y-%m-%d").startswith(target_month):
+                        continue
+                elif pub_dt is not None and pub_dt < cutoff_dt:
                     continue
                 clean_desc = re.sub(r"<[^>]+>", " ", desc)[:320].strip()
                 if not is_candidate_text(f"{title} {clean_desc}"):
@@ -742,13 +767,28 @@ def enrich_selected_candidates_with_body(candidates: list[dict[str, str]], max_c
     return enriched_list
 
 
-def build_prompt(lookback_days: int, active_story_keys: list[str], candidates: list[dict[str, str]]) -> str:
+def build_prompt(
+    lookback_days: int,
+    active_story_keys: list[str],
+    candidates: list[dict[str, str]],
+    target_month: str = "",
+) -> str:
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    cutoff_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+    if target_month:
+        start_str, next_month_str = _month_bounds(target_month)
+        end_dt = datetime.strptime(next_month_str, "%Y-%m-%d") - timedelta(days=1)
+        end_str = end_dt.strftime("%Y-%m-%d")
+        period_line = (
+            f"오늘 날짜(UTC): {today_utc}. 과거 월 백필 대상 기간: {start_str} ~ {end_str} "
+            "(역사적 백필 모드이므로 오늘 날짜가 아닌 해당 월 기간의 후보를 모두 정상 평가하십시오.).\n\n"
+        )
+    else:
+        cutoff_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+        period_line = f"오늘 날짜(UTC): {today_utc}. 탐색 대상 기간: {cutoff_date} ~ {today_utc}.\n\n"
     active_keys_text = ", ".join(active_story_keys) if active_story_keys else "없음"
     return (
-        f"오늘 날짜(UTC): {today_utc}. 탐색 대상 기간: {cutoff_date} ~ {today_utc}.\n\n"
-        "포함 범위 (오직 아래 피지컬 AI 도메인 5개에 해당하는 뉴스만 수집):\n"
+        period_line
+        + "포함 범위 (오직 아래 피지컬 AI 도메인 5개에 해당하는 뉴스만 수집):\n"
         "- domain 필드 허용값 (5개 중 정확히 1개 선택): 휴머노이드, 자율주행, 산업로보틱스, 월드모델, 무인이동체\n"
         "- 대상 주제: 휴머노이드 시제품·양산·공장 투입, 자율주행 로보택시·운행 허가·상용화, 제조·물류 산업로보틱스, 로봇 파운데이션 모델(VLA)·월드모델·물리 시뮬레이션, 자율 드론·UAM·무인이동체, 로보틱스 안전 규제 및 투자·파트너십\n\n"
         "엄격한 제외 범위 (하나라도 해당하면 절대 포함하지 말 것):\n"
@@ -949,7 +989,11 @@ def is_clean_item(item: PhysicalNewsItem) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate SentryRadar Physical AI news.")
     parser.add_argument("--lookback-days", type=int, default=2)
+    parser.add_argument("--month", default="")
+    parser.add_argument("--backfill-mode", action="store_true")
     args = parser.parse_args(argv)
+    target_month = args.month.strip()
+    is_backfill = bool(args.backfill_mode or target_month)
 
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
@@ -961,7 +1005,7 @@ def main(argv: list[str] | None = None) -> int:
     reported_payload["seen_urls"] = seen_urls
     active_story_keys = sorted({str(e.get("story_key", "")) for e in reported_map.values() if isinstance(e, dict) and e.get("story_key")})
 
-    rss_candidates = collect_candidates(args.lookback_days, reported_map, seen_urls)
+    rss_candidates = collect_candidates(args.lookback_days, reported_map, seen_urls, target_month=target_month)
     if not rss_candidates:
         print("No new Physical AI candidates detected; skipping Gemini call.", flush=True)
         return 0
@@ -1012,7 +1056,7 @@ def main(argv: list[str] | None = None) -> int:
                 raw_json, draft_model = call_gemini_with_retry_and_fallback(
                     client,
                     "당신은 피지컬 AI 소식만 엄선해 카드 한 장으로 압축하는 중립적 리서치 에디터입니다. 모든 문장은 '~습니다.', '~입니다.' 격식체로 작성하십시오.",
-                    build_prompt(args.lookback_days, active_story_keys, chunk),
+                    build_prompt(args.lookback_days, active_story_keys, chunk, target_month=target_month),
                     schema,
                     max_output_tokens=8192,
                 )
@@ -1067,7 +1111,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[CREATED] {item.item_id} ({item.domain})", flush=True)
 
     seen_added = 0
-    if not quota_exhausted and triaged_ok:
+    if is_backfill and selected and created == 0:
+        print("[Backfill Guard] selected>0 but created=0; skipping seen_urls cache update.", flush=True)
+    elif not quota_exhausted and triaged_ok:
         for cand in triaged_ok:
             u = str(cand.get("url", "")).strip()
             if u and u not in seen_urls:
@@ -1082,7 +1128,7 @@ def main(argv: list[str] | None = None) -> int:
     elif seen_added > 0 or pruned_changed:
         REPORTED_PATH.write_text(json.dumps(reported_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"[Summary] triage={triage_model} draft={draft_model} triaged={len(triaged_ok)} selected={len(selected)} created={created} seen_added={seen_added}", flush=True)
+    print(f"[Summary] triage={triage_model} draft={draft_model} triaged={len(triaged_ok)} selected={len(selected)} created={created} seen_added={seen_added} quota_exhausted={str(quota_exhausted).lower()}", flush=True)
     return 0
 
 

@@ -30,240 +30,39 @@
 
   const PALETTES = {
     "전체": {
-      dark: [[56, 189, 248], [52, 211, 153]],
-      light: [[2, 132, 199], [5, 150, 105]]
-    },
-    "휴머노이드": {
-      dark: [[251, 146, 60], [251, 191, 36]],
-      light: [[194, 65, 12], [180, 83, 9]]
-    },
-    "자율주행": {
-      dark: [[96, 165, 250], [34, 211, 238]],
-      light: [[29, 78, 216], [2, 132, 199]]
-    },
-    "산업로보틱스": {
-      dark: [[148, 163, 184], [56, 189, 248]],
-      light: [[51, 65, 85], [3, 105, 161]]
+      dark: [[34, 211, 238], [96, 165, 250]],
+      light: [[2, 132, 199], [37, 99, 235]]
     },
     "월드모델": {
-      dark: [[192, 132, 252], [129, 140, 248]],
-      light: [[126, 34, 206], [67, 56, 202]]
+      dark: [[129, 140, 248], [192, 132, 252]],
+      light: [[67, 56, 202], [126, 34, 206]]
+    },
+    "휴머노이드": {
+      dark: [[226, 232, 240], [251, 191, 36]],
+      light: [[71, 85, 105], [217, 119, 6]]
     },
     "무인이동체": {
-      dark: [[45, 212, 191], [74, 222, 128]],
-      light: [[15, 118, 110], [21, 128, 61]]
+      dark: [[56, 189, 248], [45, 212, 191]],
+      light: [[2, 132, 199], [13, 148, 136]]
+    },
+    "산업로보틱스": {
+      dark: [[251, 146, 60], [245, 158, 11]],
+      light: [[234, 88, 12], [180, 83, 9]]
+    },
+    "자율주행": {
+      dark: [[52, 211, 153], [34, 211, 238]],
+      light: [[5, 150, 105], [2, 132, 199]]
     }
   };
 
-  function renderShape(name) {
-    const w = SAMPLE_W;
-    const h = SAMPLE_H;
-    const cx = w * 0.5;
-    const cy = h * 0.5;
-    offCtx.clearRect(0, 0, w, h);
-    offCtx.globalCompositeOperation = "source-over";
-    offCtx.fillStyle = "#ffffff";
-    offCtx.strokeStyle = "#ffffff";
-    offCtx.lineCap = "round";
-    offCtx.lineJoin = "round";
-
-    if (name === "휴머노이드") {
-      // Humanoid head + visor + torso + arms + legs
-      offCtx.beginPath();
-      offCtx.arc(cx, cy - 68, 24, 0, Math.PI * 2);
-      offCtx.fill();
-      offCtx.globalCompositeOperation = "destination-out";
-      offCtx.fillRect(cx - 14, cy - 73, 28, 7);
-      offCtx.globalCompositeOperation = "source-over";
-      // Torso
-      offCtx.lineWidth = 10;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 34, cy - 34);
-      offCtx.lineTo(cx + 34, cy - 34);
-      offCtx.lineTo(cx + 24, cy + 28);
-      offCtx.lineTo(cx - 24, cy + 28);
-      offCtx.closePath();
-      offCtx.fill();
-      // Arms
-      offCtx.lineWidth = 14;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 38, cy - 26);
-      offCtx.lineTo(cx - 58, cy + 20);
-      offCtx.lineTo(cx - 50, cy + 44);
-      offCtx.moveTo(cx + 38, cy - 26);
-      offCtx.lineTo(cx + 58, cy + 20);
-      offCtx.lineTo(cx + 50, cy + 44);
-      offCtx.stroke();
-      // Legs
-      offCtx.lineWidth = 16;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 16, cy + 32);
-      offCtx.lineTo(cx - 22, cy + 86);
-      offCtx.moveTo(cx + 16, cy + 32);
-      offCtx.lineTo(cx + 22, cy + 86);
-      offCtx.stroke();
-      return;
-    }
-
-    if (name === "자율주행") {
-      // Autonomous car silhouette + roof LiDAR + sensor arcs
-      offCtx.lineWidth = 9;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 98, cy + 28);
-      offCtx.lineTo(cx - 88, cy - 6);
-      offCtx.lineTo(cx - 50, cy - 42);
-      offCtx.lineTo(cx + 42, cy - 42);
-      offCtx.lineTo(cx + 76, cy - 6);
-      offCtx.lineTo(cx + 102, cy + 6);
-      offCtx.lineTo(cx + 102, cy + 28);
-      offCtx.closePath();
-      offCtx.stroke();
-      // Wheels
-      offCtx.beginPath();
-      offCtx.arc(cx - 54, cy + 34, 21, 0, Math.PI * 2);
-      offCtx.arc(cx + 56, cy + 34, 21, 0, Math.PI * 2);
-      offCtx.fill();
-      offCtx.globalCompositeOperation = "destination-out";
-      offCtx.beginPath();
-      offCtx.arc(cx - 54, cy + 34, 9, 0, Math.PI * 2);
-      offCtx.arc(cx + 56, cy + 34, 9, 0, Math.PI * 2);
-      offCtx.fill();
-      offCtx.globalCompositeOperation = "source-over";
-      // Roof LiDAR dome + waves
-      offCtx.fillRect(cx - 16, cy - 58, 32, 16);
-      offCtx.lineWidth = 6;
-      for (const r of [34, 54]) {
-        offCtx.beginPath();
-        offCtx.arc(cx, cy - 54, r, -Math.PI * 0.78, -Math.PI * 0.22);
-        offCtx.stroke();
-      }
-      return;
-    }
-
-    if (name === "산업로보틱스") {
-      // Articulated industrial robot arm + base + claw
-      offCtx.fillRect(cx - 66, cy + 60, 86, 22);
-      offCtx.lineWidth = 20;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 24, cy + 56);
-      offCtx.lineTo(cx - 64, cy - 8);
-      offCtx.lineTo(cx + 8, cy - 64);
-      offCtx.lineTo(cx + 68, cy - 22);
-      offCtx.stroke();
-      // Joint rings
-      for (const [jx, jy] of [[cx - 24, cy + 56], [cx - 64, cy - 8], [cx + 8, cy - 64]]) {
-        offCtx.beginPath();
-        offCtx.arc(jx, jy, 17, 0, Math.PI * 2);
-        offCtx.fill();
-        offCtx.globalCompositeOperation = "destination-out";
-        offCtx.beginPath();
-        offCtx.arc(jx, jy, 7, 0, Math.PI * 2);
-        offCtx.fill();
-        offCtx.globalCompositeOperation = "source-over";
-      }
-      // Gripper
-      offCtx.lineWidth = 9;
-      offCtx.beginPath();
-      offCtx.moveTo(cx + 68, cy - 22);
-      offCtx.lineTo(cx + 96, cy - 38);
-      offCtx.moveTo(cx + 68, cy - 22);
-      offCtx.lineTo(cx + 96, cy + 2);
-      offCtx.stroke();
-      return;
-    }
-
-    if (name === "월드모델") {
-      // 3D isometric wireframe cube + internal neural lattice nodes
-      const r = 84;
-      const pts = [];
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI / 3) * i - Math.PI / 2;
-        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-      }
-      offCtx.lineWidth = 9;
-      offCtx.beginPath();
-      offCtx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < 6; i++) offCtx.lineTo(pts[i][0], pts[i][1]);
-      offCtx.closePath();
-      offCtx.stroke();
-      // Inner axes
-      offCtx.lineWidth = 7;
-      for (const idx of [0, 2, 4]) {
-        offCtx.beginPath();
-        offCtx.moveTo(cx, cy);
-        offCtx.lineTo(pts[idx][0], pts[idx][1]);
-        offCtx.stroke();
-      }
-      offCtx.lineWidth = 4;
-      for (const idx of [1, 3, 5]) {
-        offCtx.beginPath();
-        offCtx.moveTo(cx, cy);
-        offCtx.lineTo(pts[idx][0], pts[idx][1]);
-        offCtx.stroke();
-      }
-      for (const [px, py] of [[cx, cy], ...pts]) {
-        offCtx.beginPath();
-        offCtx.arc(px, py, 10, 0, Math.PI * 2);
-        offCtx.fill();
-      }
-      return;
-    }
-
-    if (name === "무인이동체") {
-      // Quadcopter drone silhouette
-      offCtx.lineWidth = 11;
-      offCtx.beginPath();
-      offCtx.moveTo(cx - 78, cy - 46);
-      offCtx.lineTo(cx + 78, cy + 46);
-      offCtx.moveTo(cx + 78, cy - 46);
-      offCtx.lineTo(cx - 78, cy + 46);
-      offCtx.stroke();
-      // Body
-      offCtx.beginPath();
-      offCtx.arc(cx, cy, 24, 0, Math.PI * 2);
-      offCtx.fill();
-      offCtx.globalCompositeOperation = "destination-out";
-      offCtx.beginPath();
-      offCtx.arc(cx, cy, 10, 0, Math.PI * 2);
-      offCtx.fill();
-      offCtx.globalCompositeOperation = "source-over";
-      // Four rotor rings
-      offCtx.lineWidth = 7;
-      for (const [rx, ry] of [[cx - 78, cy - 46], [cx + 78, cy - 46], [cx - 78, cy + 46], [cx + 78, cy + 46]]) {
-        offCtx.beginPath();
-        offCtx.arc(rx, ry, 28, 0, Math.PI * 2);
-        offCtx.stroke();
-        offCtx.beginPath();
-        offCtx.arc(rx, ry, 7, 0, Math.PI * 2);
-        offCtx.fill();
-      }
-      return;
-    }
-
-    // Default ("전체"): precision robotic gear & sensor core
-    const outerR = 78;
-    const innerR = 56;
-    const teeth = 8;
-    offCtx.beginPath();
-    for (let i = 0; i < teeth * 2; i++) {
-      const a = (i * Math.PI) / teeth;
-      const rad = i % 2 === 0 ? outerR : innerR;
-      const px = cx + Math.cos(a) * rad;
-      const py = cy + Math.sin(a) * rad;
-      if (i === 0) offCtx.moveTo(px, py);
-      else offCtx.lineTo(px, py);
-    }
-    offCtx.closePath();
-    offCtx.fill();
-    offCtx.globalCompositeOperation = "destination-out";
-    offCtx.beginPath();
-    offCtx.arc(cx, cy, 34, 0, Math.PI * 2);
-    offCtx.fill();
-    offCtx.globalCompositeOperation = "source-over";
-    offCtx.beginPath();
-    offCtx.arc(cx, cy, 16, 0, Math.PI * 2);
-    offCtx.fill();
-  }
+  const ICON_FILES = {
+    "전체": "assets/pictograms/all.png?v=20261225",
+    "월드모델": "assets/pictograms/worldmodel.png?v=20261225",
+    "휴머노이드": "assets/pictograms/humanoid.png?v=20261225",
+    "무인이동체": "assets/pictograms/uav.png?v=20261225",
+    "산업로보틱스": "assets/pictograms/industrial.png?v=20261225",
+    "자율주행": "assets/pictograms/autonomous.png?v=20261225"
+  };
 
   function sampleOffscreenPixels(minAlpha) {
     const data = offCtx.getImageData(0, 0, SAMPLE_W, SAMPLE_H).data;
@@ -280,20 +79,44 @@
         }
       }
     }
-    if (!pts.length) return [{ nx: 0, ny: 0 }];
+    if (!pts.length) return [];
     seededShuffle(pts);
     return pts;
   }
 
   const targetCache = {};
+  const loadingState = {};
   let currentLab = "전체";
+  let hasInitialized = false;
+
+  function loadIconTargets(name) {
+    const src = ICON_FILES[name];
+    if (!src || loadingState[name]) return;
+    loadingState[name] = true;
+    const img = new Image();
+    img.onload = function () {
+      offCtx.clearRect(0, 0, SAMPLE_W, SAMPLE_H);
+      offCtx.drawImage(img, 0, 0, SAMPLE_W, SAMPLE_H);
+      const pts = sampleOffscreenPixels(80);
+      if (pts.length > 50) {
+        targetCache[name] = pts;
+        if (currentLab === name) {
+          const snap = !hasInitialized || reducedMotion;
+          hasInitialized = true;
+          applyTargets(name, snap);
+          drawFrame();
+        }
+      }
+    };
+    img.src = src;
+  }
 
   function getTargets(name) {
-    if (!targetCache[name]) {
-      renderShape(name);
-      targetCache[name] = sampleOffscreenPixels(80);
+    if (targetCache[name]) return targetCache[name];
+    if (ICON_FILES[name]) {
+      loadIconTargets(name);
     }
-    return targetCache[name];
+    return null;
   }
 
   const particles = [];
@@ -303,12 +126,12 @@
       ny: (Math.random() - 0.5) * 1.2,
       tnx: 0,
       tny: 0,
-      r: 56,
-      g: 189,
-      b: 248,
-      tr: 56,
-      tg: 189,
-      tb: 248,
+      r: 34,
+      g: 211,
+      b: 238,
+      tr: 34,
+      tg: 211,
+      tb: 238,
       seed: i * 0.31,
       size: 1.35 + (i % 3) * 0.16
     });
@@ -317,6 +140,7 @@
   function applyTargets(labName, instant) {
     currentLab = PALETTES[labName] ? labName : "전체";
     const targets = getTargets(currentLab);
+    if (!targets) return;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const pair = PALETTES[currentLab][isDark ? "dark" : "light"];
     const c1 = pair[0];
@@ -359,6 +183,7 @@
 
   function drawFrame() {
     ctx.clearRect(0, 0, width, height);
+    if (!hasInitialized) return;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
     const stageRect = canvas.getBoundingClientRect();
@@ -439,31 +264,15 @@
   };
 
   resize();
-  applyTargets("전체", true);
-  drawFrame();
+  Object.keys(ICON_FILES).forEach(loadIconTargets);
 
-  if (!reducedMotion) {
-    window.requestAnimationFrame(tick);
-  }
-
+  if (!reducedMotion) window.requestAnimationFrame(tick);
   if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(function () {
-      resize();
-      drawFrame();
-    });
-    ro.observe(canvas);
+    new ResizeObserver(function () { resize(); drawFrame(); }).observe(canvas);
   } else {
-    window.addEventListener("resize", function () {
-      resize();
-      drawFrame();
-    });
+    window.addEventListener("resize", function () { resize(); drawFrame(); });
   }
-
   if (typeof MutationObserver !== "undefined") {
-    const mo = new MutationObserver(function () {
-      applyTargets(currentLab, true);
-      drawFrame();
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    new MutationObserver(function () { applyTargets(currentLab, true); drawFrame(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();

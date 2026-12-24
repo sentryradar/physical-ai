@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261224b" />
-  <link rel="stylesheet" href="assets/style.css?v=20261225p2" />
+  <link rel="stylesheet" href="assets/style.css?v=20261225p3" />
   <script>
     (function(){
       try {
@@ -86,16 +86,15 @@
         </div>
       </div>
 
-      <div class="archive-subfilters" id="region-filters" role="region" aria-label="지역 필터">
-        <button class="pill pill--sm is-active" type="button" data-region="전체">전체</button>
-        <button class="pill pill--sm" type="button" data-region="국내">국내</button>
-        <button class="pill pill--sm" type="button" data-region="해외">해외</button>
-      </div>
-
-      <div class="archive-search-row">
+      <div class="archive-search-row archive-search-row--split">
         <div class="search-box">
           <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input class="search-input" id="news-search" type="search" placeholder="키워드 검색" aria-label="피지컬 AI 뉴스 검색" />
+        </div>
+        <div class="region-segment" id="region-filters" role="group" aria-label="지역 필터">
+          <button class="region-segment__btn is-active" type="button" data-region="전체">전체</button>
+          <button class="region-segment__btn" type="button" data-region="국내">국내</button>
+          <button class="region-segment__btn" type="button" data-region="해외">해외</button>
         </div>
       </div>
 
@@ -237,9 +236,9 @@
       });
     });
 
-    document.querySelectorAll("#region-filters .pill").forEach(function (btn) {
+    document.querySelectorAll("#region-filters .region-segment__btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.querySelectorAll("#region-filters .pill").forEach(function (b) { b.classList.remove("is-active"); });
+        document.querySelectorAll("#region-filters .region-segment__btn").forEach(function (b) { b.classList.remove("is-active"); });
         btn.classList.add("is-active");
         activeRegion = btn.getAttribute("data-region");
         currentPage = 1;

@@ -1823,13 +1823,52 @@ tr:last-child td {
 
 .badge--region-kr { color: #0f766e; background: rgba(15, 118, 110, 0.09); border-color: rgba(15, 118, 110, 0.26); }
 [data-theme="dark"] .badge--region-kr { color: #2dd4bf; background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.32); }
-.badge--region-global { color: #475569; background: rgba(71, 85, 105, 0.09); border-color: rgba(71, 85, 105, 0.24); }
-[data-theme="dark"] .badge--region-global { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.3); }
+.badge--region-global { color: #be123c; background: rgba(190, 18, 60, 0.09); border-color: rgba(190, 18, 60, 0.26); }
+[data-theme="dark"] .badge--region-global { color: #fb7185; background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.32); }
 
-.archive-subfilters {
+.archive-search-row--split {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 0.75rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.archive-search-row--split .search-box {
+  flex: 1 1 240px;
+  width: auto;
+  min-width: 0;
+}
+
+.region-segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.region-segment__btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.region-segment__btn:hover {
+  color: var(--ink);
+}
+
+.region-segment__btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
 }

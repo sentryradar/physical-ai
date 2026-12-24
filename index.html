@@ -11,12 +11,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>피지컬 AI — SENTRYRADAR</title>
-  <meta name="description" content="휴머노이드, 자율주행, 로보틱스 등 피지컬 AI 산업 소식을 1차 출처 기준으로 압축 정리합니다." />
+  <meta name="description" content="전 세계 피지컬 AI 산업 소식을 1차 출처 기준으로 압축 정리합니다." />
   <link rel="canonical" href="https://sentryradar.github.io/physical-ai/" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261224b" />
-  <link rel="stylesheet" href="assets/style.css?v=20261225p" />
+  <link rel="stylesheet" href="assets/style.css?v=20261225p2" />
   <script>
     (function(){
       try {
@@ -68,7 +68,7 @@
         <div class="hero-text-col--briefing">
           <h1>피지컬 AI 브리핑</h1>
           <p class="lead">
-            휴머노이드, 자율주행, 로보틱스 등 <span class="nowrap">피지컬 AI 산업 소식을</span><br class="lead-br" /> <span class="nowrap">1차 출처 기준으로</span> <span class="nowrap">압축 정리합니다.</span>
+            전 세계 피지컬 AI 산업 소식을<br class="lead-br" /> <span class="nowrap">1차 출처 기준으로</span> <span class="nowrap">압축 정리합니다.</span>
           </p>
         </div>
       </div>
@@ -78,12 +78,18 @@
       <div class="archive-toolbar" role="region" aria-label="피지컬 AI 도메인 필터">
         <div class="filter-pills" id="lab-filters">
           <button class="pill is-active" type="button" data-lab="전체">전체</button>
-          <button class="pill" type="button" data-lab="휴머노이드">휴머노이드</button>
-          <button class="pill" type="button" data-lab="자율주행">자율주행</button>
-          <button class="pill" type="button" data-lab="산업로보틱스">산업로보틱스</button>
           <button class="pill" type="button" data-lab="월드모델">월드모델</button>
+          <button class="pill" type="button" data-lab="휴머노이드">휴머노이드</button>
           <button class="pill" type="button" data-lab="무인이동체">무인이동체</button>
+          <button class="pill" type="button" data-lab="산업로보틱스">산업로보틱스</button>
+          <button class="pill" type="button" data-lab="자율주행">자율주행</button>
         </div>
+      </div>
+
+      <div class="archive-subfilters" id="region-filters" role="region" aria-label="지역 필터">
+        <button class="pill pill--sm is-active" type="button" data-region="전체">전체</button>
+        <button class="pill pill--sm" type="button" data-region="국내">국내</button>
+        <button class="pill pill--sm" type="button" data-region="해외">해외</button>
       </div>
 
       <div class="archive-search-row">
@@ -129,6 +135,7 @@
 
     let allNews = [];
     let activeDomain = "전체";
+    let activeRegion = "전체";
     let currentPage = 1;
     let loadError = false;
 
@@ -175,9 +182,11 @@
       const query = searchEl.value.trim().toLowerCase();
       const filtered = allNews.filter(function (item) {
         const itemDomain = item.domain || "";
+        const itemRegion = item.region || "해외";
         const matchDomain = activeDomain === "전체" || itemDomain === activeDomain;
-        const haystack = [item.title, itemDomain, item.topic || "", item.summary || "", item.takeaway || "", item.source_name || ""].join(" ").toLowerCase();
-        return matchDomain && (!query || haystack.includes(query));
+        const matchRegion = activeRegion === "전체" || itemRegion === activeRegion;
+        const haystack = [item.title, itemDomain, itemRegion, item.topic || "", item.summary || "", item.takeaway || "", item.source_name || ""].join(" ").toLowerCase();
+        return matchDomain && matchRegion && (!query || haystack.includes(query));
       });
       if (!filtered.length) {
         listEl.innerHTML = '<div class="empty-state">조건에 맞는 피지컬 AI 브리핑이 아직 없습니다.</div>';
@@ -191,6 +200,8 @@
       listEl.innerHTML = pageItems.map(function (item) {
         const followupBadge = item.is_followup ? '<span class="badge badge--followup">[후속]</span>' : "";
         const itemDomain = item.domain || "";
+        const itemRegion = item.region === "국내" ? "국내" : "해외";
+        const regionCls = itemRegion === "국내" ? "badge--region-kr" : "badge--region-global";
         const domainClass = DOMAIN_BADGE_CLASS[itemDomain] || "badge--ai";
         const sourceType = item.source_type === "뉴스" ? "뉴스" : "공식";
         const sourceTypeCls = sourceType === "뉴스" ? "badge--news" : "badge--official";
@@ -200,7 +211,7 @@
         const titleHtml = sourceUrl !== "#" ? '<a href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.title) + "</a>" : escapeHtml(item.title);
         const origTitleHtml = (sourceType === "뉴스" && item.original_title && item.original_title !== item.title) ? '<p class="entry-title-orig">' + escapeHtml(item.original_title) + "</p>" : "";
         const sourceHtml = sourceUrl !== "#" ? '<a class="source-link" href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener noreferrer">원문 출처: ' + escapeHtml(item.source_name || "공식 발표") + " &#8599;</a>" : "";
-        return '<article class="entry-card"><div class="entry-top">' + followupBadge + '<span class="badge ' + domainClass + '">' + escapeHtml(itemDomain) + '</span><span class="badge ' + sourceTypeCls + '">' + sourceType + "</span>" + topicBadge + '<span class="entry-date">' + escapeHtml(item.date || "") + '</span></div><h2 class="entry-title">' + titleHtml + "</h2>" + origTitleHtml + '<p class="entry-excerpt">' + escapeHtml(item.summary || "") + "</p>" + takeawayHtml + (sourceHtml ? '<div class="card-meta-links">' + sourceHtml + "</div>" : "") + "</article>";
+        return '<article class="entry-card"><div class="entry-top">' + followupBadge + '<span class="badge ' + domainClass + '">' + escapeHtml(itemDomain) + '</span><span class="badge ' + regionCls + '">' + itemRegion + '</span><span class="badge ' + sourceTypeCls + '">' + sourceType + "</span>" + topicBadge + '<span class="entry-date">' + escapeHtml(item.date || "") + '</span></div><h2 class="entry-title">' + titleHtml + "</h2>" + origTitleHtml + '<p class="entry-excerpt">' + escapeHtml(item.summary || "") + "</p>" + takeawayHtml + (sourceHtml ? '<div class="card-meta-links">' + sourceHtml + "</div>" : "") + "</article>";
       }).join("");
       renderPagination(filtered.length);
     }
@@ -222,6 +233,16 @@
         activeDomain = btn.getAttribute("data-lab");
         currentPage = 1;
         if (window.SentryRadarAiDots) window.SentryRadarAiDots.focusLab(activeDomain);
+        renderNews();
+      });
+    });
+
+    document.querySelectorAll("#region-filters .pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#region-filters .pill").forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        activeRegion = btn.getAttribute("data-region");
+        currentPage = 1;
         renderNews();
       });
     });

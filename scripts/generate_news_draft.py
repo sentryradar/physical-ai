@@ -416,6 +416,7 @@ class PhysicalNewsItem(BaseModel):
     item_id: str = Field(..., pattern=r"^[A-Z0-9-]{6,64}$")
     story_key: str = Field(..., pattern=r"^[A-Z0-9-]{4,48}$")
     domain: AllowedDomain
+    region: Literal["국내", "해외"] = "해외"
     source_type: Literal["공식", "뉴스"] = "공식"
     topic: str = Field(..., min_length=2, max_length=32)
     title: str = Field(..., min_length=8, max_length=140)
@@ -730,7 +731,7 @@ def build_prompt(lookback_days: int, active_story_keys: list[str], candidates: l
         "출처 및 카드 압축 작성 원칙 (Google Search 그라운딩 미사용):\n"
         "1. 아래 1차 선별을 통과한 후보 목록의 URL과 사실만 바탕으로 작성하고, 후보에 없는 수치나 URL을 지어내지 마십시오.\n"
         "2. 공신력 검증, source_type 및 원문 제목 병기: tier1_official(기업 공식 뉴스룸·정부 기관)은 source_type='공식', tier2_wire/tier3_media(신뢰 통신사·국영/공영 방송·전문 매체)는 source_type='뉴스'로 표기하십시오. tier3_media 미만 출처는 절대 포함하지 마십시오. 특히 tier2_wire 및 tier3_media의 외국어 기사는 반드시 original_title에 원문 제목을 그대로 병기하십시오(한국어 원문 기사 또는 공식 발표는 original_title=\"\").\n"
-        "3. 태그 규칙: topic에는 '/'나 중간점 없이 반드시 단일 태그('제품출시', '양산', '실증', '파운데이션', '시뮬레이션', '제어기술', '안전규제', '투자', '파트너십', '상용화' 중 1개)만 작성하십시오.\n"
+        "3. 태그 및 지역 규칙: topic에는 '/'나 중간점 없이 반드시 단일 태그('제품출시', '양산', '실증', '파운데이션', '시뮬레이션', '제어기술', '안전규제', '투자', '파트너십', '상용화' 중 1개)만 작성하십시오. region에는 언론사 국적이 아니라 뉴스 주체(기업·기관·현장) 기준으로 한국이 주체면 '국내', 해외가 주체면 '해외'를 지정하십시오. title은 '~입니다/~습니다' 종결을 피하고 간결한 명사형 헤드라인으로 작성하십시오.\n"
         "4. 요약 길이(최소 3줄~최대 5줄) 및 핵심 키워드 보존: summary는 PC 기준 최소 3줄~최대 5줄(180~520자, 최소 3문장, 모든 문장 '~습니다/~입니다' 체)로 작성하십시오. 기사에 등장하는 핵심 고유명사(기업명·로봇/모델명·자율주행 지역·규제 기관명)와 핵심 수치(생산 대수·투자액·운행 건수·일정)를 절대 빠뜨리지 말고 구체적으로 반영하십시오. takeaway에는 과장 없이 1줄 산업·상용화 시사점('~습니다/~입니다' 체)을 작성하십시오.\n"
         f"5. 최근 14일 내 이미 다룬 story_key 목록: [{active_keys_text}]. 단순 재보도는 제외하고, 양산·출시, 실증·상용화, 안전규제 등 실질적 신규 사실이 있을 때만 is_material_followup=true, followup_type=('양산·출시'|'실증·상용화'|'안전규제')로 작성하십시오.\n"
         "6. 기준에 부합하는 신규 소식이 없으면 items를 빈 배열 []로 반환하십시오.\n\n"
@@ -1021,7 +1022,7 @@ def main(argv: list[str] | None = None) -> int:
         active_story_keys.append(item.story_key)
         index_items.insert(0, {
             "id": item.item_id, "title": display_title, "original_title": item.original_title,
-            "date": item.published_date, "domain": item.domain, "source_type": item.source_type,
+            "date": item.published_date, "domain": item.domain, "region": item.region, "source_type": item.source_type,
             "topic": clean_topic, "summary": item.summary, "takeaway": item.takeaway,
             "source_name": normalize_publisher_name(item.source_name, item.source_url),
             "source_url": item.source_url, "is_followup": is_followup,

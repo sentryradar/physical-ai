@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "AUDI-CARIAD-AUTOBAHN-L4-TEST",
+      "title": "아우디와 카리아드의 독일 아우토반 레벨4 자율주행 실도로 시험 승인",
+      "original_title": "",
+      "date": "2026-12-25",
+      "domain": "자율주행",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "실증",
+      "summary": "아우디와 폭스바겐 그룹의 소프트웨어 기업인 카리아드가 독일 아우토반에서 레벨4 자율주행 기술의 실도로 시험 승인을 획득했습니다. 이번 승인으로 두 기업은 고속도로 환경에서 운전자의 개입 없이 차량이 스스로 판단하고 판단하여 주행하는 고도화된 자율주행 시스템을 검증하게 됩니다. 독일 정부의 승인 하에 실제 도로 주행 데이터 수집과 안전성 검증이 본격적으로 진행될 예정입니다.",
+      "takeaway": "유럽 내 주요 고속도로망에서 레벨4 자율주행의 실증 단계가 가속화될 것으로 보입니다.",
+      "source_name": "전자신문",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9kSFFhRzRvMUhMaUpWQVlibkZSZHFtY1djUkgxV1dIZWZiNTR2bEpBUHVSNUFKX1NQRUlFa1JoWUhBTldqWEN4SDRnakZDQQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "20261224-03",
       "title": "한강서 입수 소리 감지해 드론 띄우는 AI 인명구조 시스템 현장 실증",
       "original_title": "",

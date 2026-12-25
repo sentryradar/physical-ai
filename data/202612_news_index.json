@@ -46,6 +46,36 @@
       "is_followup": false
     },
     {
+      "id": "ITEM-20261224-02",
+      "title": "안양시, 관악역~안양수목원 노선 자율주행 셔틀 운행 개시",
+      "original_title": "",
+      "date": "2026-12-24",
+      "domain": "자율주행",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "실증",
+      "summary": "안양시가 관악역과 안양수목원을 연결하는 노선에서 자율주행 셔틀 운행을 시작했습니다. 해당 노선은 대중교통 거점인 철도역과 수목원 간 이동 편의를 높이기 위한 실증 성격의 운행으로 파악됩니다. 다만 운행 차량의 제원이나 배차 간격, 유상 운송 여부 등 세부 운영 조건은 제공된 정보에 포함되지 않았습니다. 지자체 주도의 공공 자율주행 셔틀 노선이 도심 외곽 및 여가 거점으로 확대 적용되는 사례입니다.",
+      "takeaway": "국내 지자체가 대중교통 연계 구간에 자율주행 셔틀을 투입하며 시민 체감형 실증 범위를 넓히고 있습니다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1QcWtJWEpMQlZMMTVzRWdVaDhZV2RUNldaYzluaEhkbEpUOURwMGI2azF2dXRDNkM0Q2sxcmNqOVRjYllSY0V3LVVqSm5jTi1JamJScnNMY0wtalXSAWBBVV95cUxNNGg3ZDdPMEgxWXRIeHZFbUM1OFVBQ3BmYnphVmoxbk9HcmlQLVUtaE9Wc1ZiaGhRZzZwd0V1R3BlMExWVmJJTW0yU1JTalZBM2l5aU1uV1I2aVotam9ERDg?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ITEM-20261224-01",
+      "title": "쏘카, 제주도·현대자동차그룹과 자율주행 상용화 협약 체결",
+      "original_title": "",
+      "date": "2026-12-24",
+      "domain": "자율주행",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "파트너십",
+      "summary": "쏘카가 제주특별자치도, 현대자동차그룹 등과 함께 제주 지역 내 자율주행 상용화를 추진하기 위한 업무협약을 체결했습니다. 이번 협약을 통해 각 기관은 제주도의 도로 환경과 관광·이동 수요를 기반으로 자율주행 서비스 도입을 위한 협력 체계를 구축합니다. 다만 구체적인 투입 차량 대수나 상용 운행 개시 시점, 세부 사업 범위 등은 후보 기사에 명시되지 않았습니다. 향후 실제 도로 실증과 안전성 검증을 거쳐 단계적인 상용화 절차가 진행될 전망입니다.",
+      "takeaway": "모빌리티 플랫폼과 지자체, 완성차 기업의 협력을 통해 국내 관광지 중심의 자율주행 서비스 상용화 기반이 확대되고 있습니다.",
+      "source_name": "매일경제 마켓",
+      "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDd2poU0o2OFFPVjBiSGY0WWpscjRZV0pkTUhrbGUwemJvSk9LS3ktWGFHdWRiYVJROGo1Q1VERDhYMm5EODNfSzRFaWFqZEhQcFE?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "BD-20261224-LONGHORIZON",
       "title": "Boston Dynamics의 장기 작업 수행을 위한 액션 및 에이전트 기술 공개",
       "original_title": "Actions and Agents for Long-Horizon Work",
@@ -148,6 +178,21 @@
       "takeaway": "완성차 제조사와 모빌리티 플랫폼 간의 로보택시 양산 협력이 상용화 인프라 확장의 핵심 동력으로 작용하고 있습니다.",
       "source_name": "TechCrunch",
       "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjBRMWN5dlpleHlJaGRic1dGZGVNSV9jTWhGazNhZUU5OHQwbXRFTGJPcFhsY2xMdnBwcS02SUVEWnBmd2J4ajlGT28ycHpNM2pjQnV1T1Fyc1RZdE9SVzZWTExnWHdEbWsxYTY1SnVISENYcG9vYVRQQXdIeDNYeTRQVmNLeU1yb3Zjd3hlalVpdw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ITEM-20261223-01",
+      "title": "Agility Robotics, Digit 첫 시스템 통합업체로 Zion Solutions Group 선정",
+      "original_title": "Agility Robotics names Zion Solutions Group first systems integrator for Digit",
+      "date": "2026-12-23",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "파트너십",
+      "summary": "Agility Robotics가 자사 휴머노이드 로봇 Digit의 첫 번째 공식 시스템 통합업체(SI)로 Zion Solutions Group을 선정했습니다. 이번 파트너십은 Digit을 실제 물류·제조 현장에 배치하기 위한 통합 및 도입 체계를 강화하는 조치로 해석됩니다. 구체적인 계약 규모나 납품 대수, 배치 일정 등은 후보 자료에 공개되지 않았습니다. 휴머노이드 기업이 자체 판매를 넘어 외부 SI 생태계를 구축하며 상용 배포 단계를 준비하고 있음을 보여줍니다.",
+      "takeaway": "휴머노이드 로봇의 현장 도입을 뒷받침하는 전문 시스템 통합 파트너십이 본격적으로 형성되고 있습니다.",
+      "source_name": "The Robot Report",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTUx0MWYxNl93SkdsbWczV0RIV2tyTkdVTTlsbHItelJfUUlMMWFiWkRqcmVPRmZwZzB6UWdTNHZzSElNd2tFS0RIekZsdmxuMjcxZnU2MG5jMy1aR3hvS1VCMy1jNnFsVVpDWVJVaDRrQTg5ekZkalpjSE1vQm1CeVprcUQ2eHB5dmI1bFViaTJkX2VIUFJEZg?oc=5",
       "is_followup": false
     },
     {

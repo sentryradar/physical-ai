@@ -757,36 +757,41 @@ def collect_candidates(
     seen_urls: dict[str, Any],
     target_month: str = "",
 ) -> list[dict[str, str]]:
-    tier_sites = (
-        "(site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:ft.com "
-        "OR site:apnews.com OR site:cnbc.com OR site:theinformation.com OR site:techcrunch.com "
-        "OR site:theverge.com OR site:arstechnica.com OR site:spectrum.ieee.org OR site:therobotreport.com "
-        "OR site:dronedj.com OR site:techxplore.com)"
-    )
     kr_sites = "(site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com OR site:hankyung.com OR site:mk.co.kr OR site:irobotnews.com)"
+    en_query_specs: tuple[tuple[str, str, int], ...] = (
+        ("Google News Humanoid Global A", "(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\")", 3),
+        ("Google News Humanoid Global B", "(Apptronik OR \"Sanctuary AI\" OR Agibot OR UBTECH OR \"Fourier robot\" OR \"Neura Robotics\")", 7),
+        ("Google News Autonomous A", "(Waymo OR Zoox OR robotaxi OR Wayve OR \"Pony.ai\" OR WeRide)", 3),
+        ("Google News Autonomous B", "(\"Baidu Apollo\" OR \"Aurora Innovation\" OR Mobileye OR Nuro OR Waabi OR \"self-driving\")", 7),
+        ("Google News Industrial Robotics A", "(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR Yaskawa)", 7),
+        ("Google News Industrial Robotics B", "(\"Universal Robots\" OR Symbotic OR \"Amazon Robotics\" OR \"Intrinsic robot\" OR \"Dexterity robot\")", 7),
+        ("Google News World Model & VLA", "(\"world model\" OR \"Physical AI\" OR \"NVIDIA Isaac\" OR \"NVIDIA Cosmos\" OR GR00T OR \"Gemini Robotics\")", 7),
+        ("Google News Embodied AI Labs", "(\"Physical Intelligence\" OR \"World Labs\" OR \"Skild AI\" OR \"Field AI\" OR \"Dyna Robotics\")", 7),
+        ("Google News Drones & eVTOL", "(\"autonomous drone\" OR Skydio OR Zipline OR \"Joby Aviation\" OR \"Archer Aviation\" OR Anduril)", 7),
+    )
+    kr_query_specs: tuple[tuple[str, str], ...] = (
+        ("Google News KR Physical A", f"(휴머노이드 OR 로보택시 OR 자율주행 OR \"피지컬 AI\" OR 레인보우로보틱스 OR 두산로보틱스) {kr_sites}"),
+        ("Google News KR Physical B", f"(HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites}"),
+    )
     if target_month:
         windows = _month_5day_windows(target_month)
         feeds = []
         for w_start, w_end in windows:
             tag = f"{w_start[5:]}~{w_end[5:]}"
-            feeds.extend([
-                (f"Google News Humanoid Backfill ({tag})", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\" OR Apptronik OR \"Sanctuary AI\" OR Agibot OR UBTECH OR Fourier OR \"Neura Robotics\") after:{w_start} before:{w_end}")),
-                (f"Google News Autonomous Backfill ({tag})", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"Pony.ai\" OR WeRide OR \"Baidu Apollo\" OR \"Aurora Innovation\" OR Mobileye OR Nuro OR Waabi OR \"self-driving\") after:{w_start} before:{w_end}")),
-                (f"Google News Industrial Robotics Backfill ({tag})", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR Yaskawa OR \"Universal Robots\" OR Symbotic OR \"Amazon Robotics\" OR Intrinsic) after:{w_start} before:{w_end}")),
-                (f"Google News World Model Backfill ({tag})", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"NVIDIA Isaac\" OR \"NVIDIA Cosmos\" OR GR00T OR \"Gemini Robotics\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"Skild AI\" OR \"Field AI\" OR \"Meta FAIR\" robot) after:{w_start} before:{w_end}")),
-                (f"Google News Drones/UAV Backfill ({tag})", _gn_url(f"(\"autonomous drone\" OR Skydio OR Zipline OR \"Joby Aviation\" OR \"Archer Aviation\" OR Anduril OR \"Shield AI\" OR eVTOL OR \"unmanned aerial\") after:{w_start} before:{w_end}")),
-                (f"Google News KR Physical AI Backfill ({tag})", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 레인보우로보틱스 OR 두산로보틱스 OR HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites} after:{w_start} before:{w_end}", "hl=ko&gl=KR&ceid=KR:ko")),
-            ])
+            for label, query, _days in en_query_specs:
+                feeds.append((f"{label} Backfill ({tag})", _gn_url(f"{query} after:{w_start} before:{w_end}")))
+            for label, query in kr_query_specs:
+                feeds.append((f"{label} Backfill ({tag})", _gn_url(f"{query} after:{w_start} before:{w_end}", "hl=ko&gl=KR&ceid=KR:ko")))
     else:
-        gn_days = max(lookback_days, 3)
-        gn_wide = max(lookback_days, 7)
-        feeds = [
-            ("Google News Humanoid", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\" OR Apptronik OR \"Sanctuary AI\" OR Agibot OR UBTECH OR \"Neura Robotics\") {tier_sites} when:{gn_days}d")),
-            ("Google News Autonomous", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"Pony.ai\" OR WeRide OR \"Aurora Innovation\" OR Mobileye OR Nuro OR Waabi OR \"self-driving\") {tier_sites} when:{gn_days}d")),
-            ("Google News Industrial Robotics", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR Yaskawa OR \"Universal Robots\" OR Symbotic OR \"Amazon Robotics\" OR Intrinsic) {tier_sites} when:{gn_wide}d")),
-            ("Google News World Model", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"NVIDIA Isaac\" OR \"NVIDIA Cosmos\" OR GR00T OR \"Gemini Robotics\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"Skild AI\" OR \"Field AI\") {tier_sites} when:{gn_wide}d")),
-            ("Google News Drones/UAV", _gn_url(f"(\"autonomous drone\" OR Skydio OR Zipline OR \"Joby Aviation\" OR \"Archer Aviation\" OR Anduril OR \"Shield AI\" OR eVTOL OR \"unmanned aerial\") {tier_sites} when:{gn_wide}d")),
-            ("Google News KR Physical AI", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 레인보우로보틱스 OR 두산로보틱스 OR HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites} when:{gn_days}d", "hl=ko&gl=KR&ceid=KR:ko")),
+        feeds = []
+        for label, query, min_days in en_query_specs:
+            feeds.append((label, _gn_url(f"{query} when:{max(lookback_days, min_days)}d")))
+        kr_days = max(lookback_days, 3)
+        for label, query in kr_query_specs:
+            feeds.append((label, _gn_url(f"{query} when:{kr_days}d", "hl=ko&gl=KR&ceid=KR:ko")))
+        feeds.extend([
+            ("IEEE Spectrum Robotics", "https://spectrum.ieee.org/feeds/topic/robotics.rss"),
+            ("DroneDJ", "https://dronedj.com/feed/"),
             ("Nvidia Newsroom", "https://nvidianews.nvidia.com/releases.xml"),
             ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
             ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
@@ -794,7 +799,7 @@ def collect_candidates(
             ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
             ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
             ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
-        ]
+        ])
     reported_source_urls = {
         str(entry.get("source_url", "")).strip()
         for entry in reported_map.values()

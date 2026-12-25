@@ -14,7 +14,7 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Iterator, Literal
@@ -733,18 +733,57 @@ def _month_bounds(target_month: str) -> tuple[str, str]:
     return start, end
 
 
+def _date_range_5day_windows(start_date: str, end_date: str) -> list[tuple[str, str]]:
+    """Split inclusive YYYY-MM-DD range into 5-day [cur, nxt) windows for Google News RSS."""
+    start_d = date.fromisoformat(start_date)
+    end_excl = date.fromisoformat(end_date) + timedelta(days=1)
+    windows: list[tuple[str, str]] = []
+    cur = start_d
+    while cur < end_excl:
+        nxt = min(cur + timedelta(days=5), end_excl)
+        windows.append((cur.isoformat(), nxt.isoformat()))
+        cur = nxt
+    return windows
+
+
 def _month_5day_windows(target_month: str) -> list[tuple[str, str]]:
     """Split YYYY-MM into 6 five-day windows to avoid Google News RSS 100-item cap."""
-    start, next_month = _month_bounds(target_month)
-    ym = start[:7]
-    return [
-        (f"{ym}-01", f"{ym}-06"),
-        (f"{ym}-06", f"{ym}-11"),
-        (f"{ym}-11", f"{ym}-16"),
-        (f"{ym}-16", f"{ym}-21"),
-        (f"{ym}-21", f"{ym}-26"),
-        (f"{ym}-26", next_month),
-    ]
+    start_s, next_month_s = _month_bounds(target_month)
+    end_s = (date.fromisoformat(next_month_s) - timedelta(days=1)).isoformat()
+    return _date_range_5day_windows(start_s, end_s)
+
+
+def _validate_and_normalize_range(
+    start_date: str,
+    end_date: str,
+    target_month: str,
+    today_utc: date,
+) -> tuple[str, str]:
+    """Validate and normalize inclusive backfill date range."""
+    s_raw = start_date.strip()
+    e_raw = end_date.strip()
+    if s_raw or e_raw:
+        if not s_raw or not e_raw:
+            raise ValueError("Both --start-date and --end-date must be provided together.")
+        start_d = date.fromisoformat(s_raw)
+        end_d = date.fromisoformat(e_raw)
+        if start_d > end_d:
+            raise ValueError(f"start_date ({s_raw}) must be <= end_date ({e_raw}).")
+        if end_d > today_utc:
+            print(f"[Range] Clamping end_date {end_d.isoformat()} -> {today_utc.isoformat()}", flush=True)
+            end_d = today_utc
+        span_days = (end_d - start_d).days + 1
+        if span_days > 60:
+            print(
+                f"[Range Warning] {span_days} days requested (>60d); run may stop at budget_sec and resume on re-run.",
+                flush=True,
+            )
+        return start_d.isoformat(), end_d.isoformat()
+    if target_month:
+        s_str, next_m_str = _month_bounds(target_month)
+        end_d = min(date.fromisoformat(next_m_str) - timedelta(days=1), today_utc)
+        return s_str, end_d.isoformat()
+    return "", ""
 
 
 def _gn_url(query: str, loc: str = "hl=en-US&gl=US&ceid=US:en") -> str:
@@ -756,7 +795,11 @@ def collect_candidates(
     reported_map: dict[str, Any],
     seen_urls: dict[str, Any],
     target_month: str = "",
+    start_date: str = "",
+    end_date: str = "",
+    ignore_seen_cache: bool = False,
 ) -> list[dict[str, str]]:
+    is_range_mode = bool((start_date and end_date) or target_month)
     kr_sites = "(site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com OR site:hankyung.com OR site:mk.co.kr OR site:irobotnews.com)"
     en_query_specs: tuple[tuple[str, str, int], ...] = (
         ("Google News Humanoid Global A", "(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\")", 3),
@@ -773,8 +816,12 @@ def collect_candidates(
         ("Google News KR Physical A", f"(휴머노이드 OR 로보택시 OR 자율주행 OR \"피지컬 AI\" OR 레인보우로보틱스 OR 두산로보틱스) {kr_sites}"),
         ("Google News KR Physical B", f"(HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites}"),
     )
-    if target_month:
-        windows = _month_5day_windows(target_month)
+    if is_range_mode:
+        windows = (
+            _date_range_5day_windows(start_date, end_date)
+            if (start_date and end_date)
+            else _month_5day_windows(target_month)
+        )
         feeds = []
         for w_start, w_end in windows:
             tag = f"{w_start[5:]}~{w_end[5:]}"
@@ -813,9 +860,9 @@ def collect_candidates(
         added = 0
         try:
             if "news.google.com" in feed_url:
-                time.sleep(1.2 if target_month else 0.8)
+                time.sleep(1.2 if is_range_mode else 0.8)
             resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
-            if target_month and resp.status_code == 503:
+            if is_range_mode and resp.status_code == 503:
                 time.sleep(3.0)
                 resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
             if not resp.ok:
@@ -823,10 +870,17 @@ def collect_candidates(
                 continue
             root = ET.fromstring(resp.text)
             for title, link, raw_date, desc, src_pub, src_url in _extract_feed_entries(root):
-                if not title or not link or link in batch_urls or link in reported_source_urls or link in seen_urls:
+                if not title or not link or link in batch_urls or link in reported_source_urls:
+                    continue
+                if not ignore_seen_cache and link in seen_urls:
                     continue
                 pub_dt = parse_rss_pubdate(raw_date)
-                if target_month:
+                if start_date and end_date:
+                    if pub_dt is not None:
+                        pub_iso_check = pub_dt.strftime("%Y-%m-%d")
+                        if pub_iso_check < start_date or pub_iso_check > end_date:
+                            continue
+                elif target_month:
                     if pub_dt is not None and not pub_dt.strftime("%Y-%m-%d").startswith(target_month):
                         continue
                 elif pub_dt is not None and pub_dt < cutoff_dt:
@@ -930,9 +984,16 @@ def build_prompt(
     active_story_keys: list[str],
     candidates: list[dict[str, str]],
     target_month: str = "",
+    start_date: str = "",
+    end_date: str = "",
 ) -> str:
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if target_month:
+    if start_date and end_date:
+        period_line = (
+            f"오늘 날짜(UTC): {today_utc}. 일회성 기간 백필 대상 기간: {start_date} ~ {end_date} "
+            "(일회성 기간 백필 모드이므로 오늘 날짜가 아닌 해당 기간의 후보를 모두 정상 평가하십시오.).\n\n"
+        )
+    elif target_month:
         start_str, next_month_str = _month_bounds(target_month)
         end_dt = datetime.strptime(next_month_str, "%Y-%m-%d") - timedelta(days=1)
         end_str = end_dt.strftime("%Y-%m-%d")
@@ -1155,13 +1216,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate SentryRadar Physical AI news.")
     parser.add_argument("--lookback-days", type=int, default=2)
     parser.add_argument("--month", default="")
+    parser.add_argument("--start-date", default="")
+    parser.add_argument("--end-date", default="")
+    parser.add_argument("--ignore-seen-cache", action="store_true")
     parser.add_argument("--backfill-mode", action="store_true")
     args = parser.parse_args(argv)
     target_month = args.month.strip()
-    is_backfill = bool(args.backfill_mode or target_month)
-
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
+    start_date, end_date = _validate_and_normalize_range(
+        args.start_date, args.end_date, target_month, now_utc.date()
+    )
+    is_backfill = bool(args.backfill_mode or target_month or (start_date and end_date))
+    ignore_seen_cache = bool(args.ignore_seen_cache)
     reported_payload = json.loads(REPORTED_PATH.read_text(encoding="utf-8")) if REPORTED_PATH.exists() else {"reported": {}, "seen_urls": {}}
     reported_map = prune_expired_reports(reported_payload.get("reported", {}), now_utc)
     seen_urls = prune_expired_reports(reported_payload.get("seen_urls", {}), now_utc)
@@ -1170,7 +1237,15 @@ def main(argv: list[str] | None = None) -> int:
     reported_payload["seen_urls"] = seen_urls
     active_story_keys = sorted({str(e.get("story_key", "")) for e in reported_map.values() if isinstance(e, dict) and e.get("story_key")})
 
-    rss_candidates = collect_candidates(args.lookback_days, reported_map, seen_urls, target_month=target_month)
+    rss_candidates = collect_candidates(
+        args.lookback_days,
+        reported_map,
+        seen_urls,
+        target_month=target_month,
+        start_date=start_date,
+        end_date=end_date,
+        ignore_seen_cache=ignore_seen_cache,
+    )
     if not rss_candidates:
         print("No new Physical AI candidates detected; skipping Gemini call.", flush=True)
         return 0
@@ -1212,21 +1287,47 @@ def main(argv: list[str] | None = None) -> int:
 
     candidates: list[PhysicalNewsItem] = []
     draft_model = "none"
+    succeeded_urls: set[str] = set()
+    failed_urls: set[str] = set()
+    failed_batches = 0
+    consecutive_failures = 0
+    run_start = time.monotonic()
     if selected:
         is_gemma_backfill = bool(is_backfill and resolve_model_chain()[0].startswith("gemma"))
         batch_size = DRAFT_GEMMA_BATCH_SIZE if is_gemma_backfill else DRAFT_MEGA_BATCH_SIZE
         gemma_interval = GEMMA_BACKFILL_CALL_INTERVAL_SECONDS if is_gemma_backfill else None
+        budget_sec = 2100 if is_gemma_backfill else (1320 if is_backfill else MAX_RUN_SECONDS)
         enriched = enrich_selected_candidates_with_body(
             selected, max_chars=1200 if is_gemma_backfill else 2500
         )
         schema = strip_schema_constraints(PhysicalNewsBatchResponse.model_json_schema())
-        for i in range((len(enriched) + batch_size - 1) // batch_size):
+        total_batches = (len(enriched) + batch_size - 1) // batch_size
+        for i in range(total_batches):
             chunk = enriched[i * batch_size : (i + 1) * batch_size]
+            chunk_urls = {str(c.get("url", "")).strip() for c in chunk if str(c.get("url", "")).strip()}
+            if time.monotonic() - run_start > budget_sec:
+                print(
+                    f"[TimeGuard] Budget {budget_sec}s exceeded at batch {i + 1}/{total_batches}; keeping remaining URLs unseen.",
+                    flush=True,
+                )
+                for rem_cand in enriched[i * batch_size :]:
+                    u = str(rem_cand.get("url", "")).strip()
+                    if u:
+                        failed_urls.add(u)
+                break
+            print(f"[Draft] Stage 2 batch {i + 1}/{total_batches} ({len(chunk)} candidates, gemma_safe={is_gemma_backfill})", flush=True)
             try:
                 raw_json, draft_model = call_gemini_with_retry_and_fallback(
                     client,
                     "당신은 피지컬 AI 소식만 엄선해 카드 한 장으로 압축하는 중립적 리서치 에디터입니다. 모든 문장은 '~습니다.', '~입니다.' 격식체로 작성하십시오.",
-                    build_prompt(args.lookback_days, active_story_keys, chunk, target_month=target_month),
+                    build_prompt(
+                        args.lookback_days,
+                        active_story_keys,
+                        chunk,
+                        target_month=target_month,
+                        start_date=start_date,
+                        end_date=end_date,
+                    ),
                     schema,
                     max_output_tokens=8192,
                     gemma_min_interval=gemma_interval,
@@ -1237,9 +1338,27 @@ def main(argv: list[str] | None = None) -> int:
                         candidates.append(PhysicalNewsItem.model_validate(raw_item))
                     except ValidationError as exc:
                         print(f"[SKIP invalid schema] {exc}", flush=True)
-            except QuotaExhaustedError:
-                quota_exhausted = True
-                break
+                succeeded_urls.update(chunk_urls)
+                consecutive_failures = 0
+            except Exception as exc:
+                if not (isinstance(exc, QuotaExhaustedError) or is_retryable_api_error(exc)):
+                    raise
+                failed_batches += 1
+                consecutive_failures += 1
+                failed_urls.update(chunk_urls)
+                print(
+                    f"[BatchSkip] Stage 2 batch {i + 1}/{total_batches} failed "
+                    f"(consecutive={consecutive_failures}/3, {type(exc).__name__}): {str(exc)[:180]}",
+                    flush=True,
+                )
+                if consecutive_failures >= 3:
+                    quota_exhausted = True
+                    for rem_cand in enriched[(i + 1) * batch_size :]:
+                        u = str(rem_cand.get("url", "")).strip()
+                        if u:
+                            failed_urls.add(u)
+                    print("[CircuitBreaker] 3 consecutive batch failures; stopping early to preserve remaining URLs.", flush=True)
+                    break
 
     index_payload = json.loads(INDEX_DATA_PATH.read_text(encoding="utf-8")) if INDEX_DATA_PATH.exists() else {"items": []}
     index_items: list[dict[str, Any]] = index_payload.setdefault("items", [])
@@ -1283,14 +1402,21 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[CREATED] {item.item_id} ({item.domain})", flush=True)
 
     seen_added = 0
-    if is_backfill and selected and created == 0:
-        print("[Backfill Guard] selected>0 but created=0; skipping seen_urls cache update.", flush=True)
-    elif not quota_exhausted and triaged_ok:
-        for cand in triaged_ok:
-            u = str(cand.get("url", "")).strip()
-            if u and u not in seen_urls:
-                seen_urls[u] = now_iso
-                seen_added += 1
+    selected_url_set = {str(c.get("url", "")).strip() for c in selected if str(c.get("url", "")).strip()}
+    rejected_urls = {
+        str(c.get("url", "")).strip()
+        for c in triaged_ok
+        if str(c.get("url", "")).strip() and str(c.get("url", "")).strip() not in selected_url_set
+    }
+    urls_to_mark: set[str] = set()
+    urls_to_mark.update(succeeded_urls)
+    if succeeded_urls or (triaged_ok and not selected):
+        urls_to_mark.update(rejected_urls)
+    urls_to_mark.difference_update(failed_urls)
+    for u in urls_to_mark:
+        if u and u not in seen_urls:
+            seen_urls[u] = now_iso
+            seen_added += 1
 
     if known_tags != tags_before:
         TOPIC_TAGS_PATH.write_text(json.dumps({"tags": known_tags}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1300,7 +1426,13 @@ def main(argv: list[str] | None = None) -> int:
     elif seen_added > 0 or pruned_changed:
         REPORTED_PATH.write_text(json.dumps(reported_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"[Summary] triage={triage_model} draft={draft_model} triaged={len(triaged_ok)} selected={len(selected)} created={created} seen_added={seen_added} quota_exhausted={str(quota_exhausted).lower()}", flush=True)
+    print(
+        f"[Summary] triage={triage_model} draft={draft_model} triaged={len(triaged_ok)} "
+        f"selected={len(selected)} created={created} seen_added={seen_added} "
+        f"failed_batches={failed_batches} failed_urls={len(failed_urls)} "
+        f"quota_exhausted={str(quota_exhausted).lower()}",
+        flush=True,
+    )
     return 0
 
 

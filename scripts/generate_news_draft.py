@@ -65,20 +65,69 @@ TIER1_OFFICIAL_DOMAINS: tuple[str, ...] = (
     "agilityrobotics.com",
     "1x.tech",
     "unitree.com",
+    "apptronik.com",
+    "sanctuary.ai",
+    "fftai.com",
+    "agibot.com",
+    "ubtrobot.com",
+    "neura-robotics.com",
+    "rainbow-robotics.com",
+    "arobot4u.com",
     "tesla.com",
     "waymo.com",
     "zoox.com",
     "wayve.ai",
+    "apollo.auto",
+    "pony.ai",
+    "weride.ai",
+    "aurora.tech",
+    "mobileye.com",
+    "nuro.ai",
+    "momenta.ai",
+    "waabi.ai",
+    "autoa2z.co.kr",
+    "rideflux.com",
+    "42dot.ai",
     "nvidia.com",
     "nvidianews.nvidia.com",
     "blogs.nvidia.com",
     "physicalintelligence.company",
     "worldlabs.ai",
+    "skild.ai",
+    "fieldai.com",
     "abb.com",
     "fanuc.co.jp",
     "kuka.com",
+    "yaskawa.com",
+    "universal-robots.com",
+    "symbotic.com",
+    "intrinsic.ai",
+    "dexterity.ai",
     "hyundai.com",
+    "doosanrobotics.com",
+    "hd-hyundairobotics.com",
+    "neuromeka.com",
+    "twinny.ai",
     "dji.com",
+    "skydio.com",
+    "flyzipline.com",
+    "wing.com",
+    "jobyaviation.com",
+    "archer.com",
+    "anduril.com",
+    "shield.ai",
+    "pabloair.com",
+    "nearthlab.com",
+    "avikus.ai",
+    "deepmind.google",
+    "blog.google",
+    "openai.com",
+    "ai.meta.com",
+    "about.fb.com",
+    "microsoft.com",
+    "blogs.microsoft.com",
+    "aboutamazon.com",
+    "naverlabs.com",
     "nhtsa.gov",
     "faa.gov",
 )
@@ -88,13 +137,15 @@ TIER2_WIRE_DOMAINS: tuple[str, ...] = (
     "bloomberg.com",
     "wsj.com",
     "ft.com",
+    "apnews.com",
+    "afp.com",
     "yna.co.kr",
-    "nhk.or.jp",
     "nikkei.com",
 )
 
 TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "theguardian.com",
+    "theinformation.com",
     "techcrunch.com",
     "theverge.com",
     "cnbc.com",
@@ -103,12 +154,18 @@ TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "technologyreview.com",
     "spectrum.ieee.org",
     "therobotreport.com",
+    "dronedj.com",
+    "irobotnews.com",
+    "techxplore.com",
+    "nhk.or.jp",
     "lemonde.fr",
     "36kr.com",
     "jiqizhixin.com",
     "qbitai.com",
     "zdnet.co.kr",
     "etnews.com",
+    "hankyung.com",
+    "mk.co.kr",
     "bbc.com",
     "bbc.co.uk",
     "feeds.bbci.co.uk",
@@ -128,9 +185,6 @@ TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "rthk.hk",
     "caixin.com",
     "caixinglobal.com",
-    "news.cn",
-    "xinhuanet.com",
-    "cgtn.com",
 )
 
 ALLOWED_SOURCE_DOMAINS: tuple[str, ...] = (
@@ -138,24 +192,19 @@ ALLOWED_SOURCE_DOMAINS: tuple[str, ...] = (
 )
 
 TIER1_OFFICIAL_MARKERS: tuple[str, ...] = (
-    "boston dynamics",
-    "figure ai",
-    "agility robotics",
-    "unitree",
-    "tesla",
-    "waymo",
-    "zoox",
-    "wayve",
-    "nvidia",
-    "physical intelligence",
-    "world labs",
-    "abb robotics",
-    "fanuc",
-    "kuka",
-    "hyundai",
-    "dji",
-    "nhtsa",
-    "faa",
+    "boston dynamics", "figure ai", "agility robotics", "unitree", "1x technologies",
+    "apptronik", "sanctuary ai", "fourier", "agibot", "ubtech", "neura robotics",
+    "레인보우로보틱스", "rainbow robotics", "에이로봇",
+    "tesla", "waymo", "zoox", "wayve", "baidu apollo", "pony.ai", "weride",
+    "aurora innovation", "mobileye", "nuro", "momenta", "waabi",
+    "오토노머스에이투지", "라이드플럭스", "포티투닷", "42dot",
+    "nvidia", "physical intelligence", "world labs", "skild ai", "field ai", "dyna robotics",
+    "abb robotics", "fanuc", "kuka", "yaskawa", "universal robots", "symbotic",
+    "intrinsic", "dexterity", "hyundai", "현대자동차그룹", "두산로보틱스", "hd현대로보틱스",
+    "뉴로메카", "트위니", "dji", "skydio", "zipline", "wing", "joby aviation",
+    "archer aviation", "anduril", "shield ai", "파블로항공", "니어스랩", "아비커스",
+    "google deepmind", "openai", "meta fair", "microsoft", "amazon robotics",
+    "naver labs", "네이버랩스", "nhtsa", "faa",
 )
 
 TIER2_WIRE_MARKERS: tuple[str, ...] = (
@@ -164,13 +213,17 @@ TIER2_WIRE_MARKERS: tuple[str, ...] = (
     "wall street journal",
     "wsj",
     "financial times",
+    "ap news",
+    "associated press",
+    "afp",
+    "agence france-presse",
     "연합뉴스",
     "yonhap",
-    "nhk",
     "nikkei",
 )
 
 TIER3_MEDIA_MARKERS: tuple[str, ...] = (
+    "the information",
     "techcrunch",
     "the verge",
     "wired",
@@ -180,6 +233,11 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "the guardian",
     "ieee spectrum",
     "robot report",
+    "dronedj",
+    "로봇신문",
+    "irobotnews",
+    "techxplore",
+    "nhk",
     "le monde",
     "36kr",
     "机器之心",
@@ -189,6 +247,10 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "zdnet",
     "전자신문",
     "etnews",
+    "한국경제",
+    "hankyung",
+    "매일경제",
+    "maeil business",
     "bbc",
     "cnn",
     "npr",
@@ -206,9 +268,6 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "rthk",
     "caixin",
     "财新",
-    "xinhua",
-    "新华",
-    "cgtn",
 )
 
 FOREIGN_EDITION_SUBDOMAIN_PREFIXES: tuple[str, ...] = (
@@ -250,6 +309,44 @@ def is_foreign_edition_source(url: str, source_name: str, publisher_url: str = "
             if any(marker in path for marker in FOREIGN_EDITION_PATH_MARKERS):
                 return True
     return False
+
+
+OFFICIAL_COMPANY_NAME_RULES: tuple[tuple[str, str], ...] = (
+    (r"(?<![A-Za-z])(?:Nvidia|nVidia)(?![A-Za-z])", "NVIDIA"),
+    (r"(?<![A-Za-z])ARM\s+Holdings(?![A-Za-z])", "Arm"),
+    (r"(?<![A-Za-z])ARM(?![A-Za-z])", "Arm"),
+    (r"(?<![A-Za-z])Open\s+AI(?![A-Za-z])", "OpenAI"),
+    (r"(?<![A-Za-z])Deepseek(?![A-Za-z])", "DeepSeek"),
+    (r"씨어스테크놀로지", "씨어스"),
+    (r"현대차그룹", "현대자동차그룹"),
+    (r"(?<![A-Za-z])Lunit(?![A-Za-z])", "루닛"),
+    (r"(?<![A-Za-z])(?:VUNO|Vuno)(?![A-Za-z])", "뷰노"),
+    (r"(?<![A-Za-z])AITRICS(?![A-Za-z])", "에이아이트릭스"),
+    (r"(?<![A-Za-z])Sky\s*Labs(?![A-Za-z])", "스카이랩스"),
+    (r"(?<![A-Za-z])Fanuc(?![A-Za-z])", "FANUC"),
+    (r"(?<![A-Za-z])Kuka(?![A-Za-z])", "KUKA"),
+    (r"(?<![A-Za-z])(?:Ubtech|UBTech)(?![A-Za-z])", "UBTECH"),
+    (r"(?<![A-Za-z])Dji(?![A-Za-z])", "DJI"),
+    (r"(?<![A-Za-z])Viz\s+AI(?![A-Za-z])", "Viz.ai"),
+    (r"(?<![A-Za-z])Qure\s+AI(?![A-Za-z])", "Qure.ai"),
+    (r"(?<![A-Za-z])Pony\s+AI(?![A-Za-z])", "Pony.ai"),
+    (r"(?<![A-Za-z])Path\s+AI(?![A-Za-z])", "PathAI"),
+    (r"(?<![A-Za-z])Concert\s+AI(?![A-Za-z])", "ConcertAI"),
+    (r"(?<![A-Za-z])Heartflow(?![A-Za-z])", "HeartFlow"),
+    (r"(?<![A-Za-z])Schrodinger(?![A-Za-z])", "Schrödinger"),
+    (r"(?<![A-Za-z])Generate\s+Biomedicines(?![A-Za-z])", "Generate:Biomedicines"),
+    (r"(?<![A-Za-z])InSilico\s+Medicine(?![A-Za-z])", "Insilico Medicine"),
+)
+
+
+def normalize_official_company_names(text: str) -> str:
+    """Enforce official canonical company names across generated Korean copy."""
+    out = str(text or "")
+    if not out:
+        return out
+    for pattern, replacement in OFFICIAL_COMPANY_NAME_RULES:
+        out = re.sub(pattern, replacement, out)
+    return out
 
 
 def is_korean_news_source(source_name: str, source_url: str = "") -> bool:
@@ -402,12 +499,18 @@ def enforce_formal_korean_style(text: str) -> str:
 
 PHYSICAL_AI_KEYWORDS: tuple[str, ...] = (
     "humanoid", "휴머노이드", "optimus", "옵티머스", "boston dynamics", "보스턴다이내믹스",
-    "figure ai", "unitree", "유니트리", "agility robotics", "1x ", "robot", "robotics",
-    "로봇", "로보틱스", "robotaxi", "로보택시", "autonomous", "자율주행", "waymo", "웨이모",
-    "zoox", "wayve", "fsd", "self-driving", "world model", "월드모델", "isaac", "cosmos",
-    "physical ai", "피지컬 ai", "vla", "physical intelligence", "world labs", "cobot",
-    "협동로봇", "fanuc", "abb robot", "kuka", "drone", "드론", "uam", "evtol", "무인",
-    "embodied ai",
+    "figure ai", "unitree", "유니트리", "agility robotics", "1x ", "apptronik", "sanctuary ai",
+    "fourier", "agibot", "ubtech", "neura robotics", "레인보우로보틱스", "에이로봇",
+    "robot", "robotics", "로봇", "로보틱스", "robotaxi", "로보택시", "autonomous", "자율주행",
+    "waymo", "웨이모", "zoox", "wayve", "baidu apollo", "pony.ai", "weride", "aurora innovation",
+    "mobileye", "nuro", "momenta", "waabi", "오토노머스에이투지", "라이드플럭스", "포티투닷",
+    "fsd", "self-driving", "world model", "월드모델", "isaac", "cosmos", "gr00t",
+    "gemini robotics", "physical ai", "피지컬 ai", "vla", "physical intelligence",
+    "world labs", "skild ai", "field ai", "dyna robotics", "cobot", "협동로봇",
+    "fanuc", "abb robot", "kuka", "yaskawa", "universal robots", "symbotic", "intrinsic",
+    "dexterity", "두산로보틱스", "hd현대로보틱스", "뉴로메카", "트위니", "네이버랩스", "naver labs",
+    "drone", "드론", "uam", "evtol", "무인", "skydio", "zipline", "joby", "archer",
+    "anduril", "shield ai", "파블로항공", "니어스랩", "아비커스", "embodied ai",
 )
 
 EXCLUDED_DOMAIN_KEYWORDS: tuple[str, ...] = (
@@ -650,32 +753,34 @@ def collect_candidates(
 ) -> list[dict[str, str]]:
     tier_sites = (
         "(site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:ft.com "
-        "OR site:cnbc.com OR site:techcrunch.com OR site:theverge.com "
-        "OR site:arstechnica.com OR site:spectrum.ieee.org OR site:therobotreport.com)"
+        "OR site:apnews.com OR site:cnbc.com OR site:theinformation.com OR site:techcrunch.com "
+        "OR site:theverge.com OR site:arstechnica.com OR site:spectrum.ieee.org OR site:therobotreport.com "
+        "OR site:dronedj.com OR site:techxplore.com)"
     )
+    kr_sites = "(site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com OR site:hankyung.com OR site:mk.co.kr OR site:irobotnews.com)"
     if target_month:
         windows = _month_5day_windows(target_month)
         feeds = []
         for w_start, w_end in windows:
             tag = f"{w_start[5:]}~{w_end[5:]}"
             feeds.extend([
-                (f"Google News Humanoid Backfill ({tag})", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\") after:{w_start} before:{w_end}")),
-                (f"Google News Autonomous Backfill ({tag})", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"self-driving\" OR \"autonomous vehicle\") after:{w_start} before:{w_end}")),
-                (f"Google News Industrial Robotics Backfill ({tag})", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR \"warehouse robot\") after:{w_start} before:{w_end}")),
-                (f"Google News World Model Backfill ({tag})", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"Nvidia Isaac\" OR \"Nvidia Cosmos\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"embodied AI\") after:{w_start} before:{w_end}")),
-                (f"Google News Drones/UAV Backfill ({tag})", _gn_url(f"(\"autonomous drone\" OR \"delivery drone\" OR eVTOL OR \"unmanned aerial\") after:{w_start} before:{w_end}")),
-                (f"Google News KR Physical AI Backfill ({tag})", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 산업로봇 OR 월드모델 OR 드론) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{w_start} before:{w_end}", "hl=ko&gl=KR&ceid=KR:ko")),
+                (f"Google News Humanoid Backfill ({tag})", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\" OR Apptronik OR \"Sanctuary AI\" OR Agibot OR UBTECH OR Fourier OR \"Neura Robotics\") after:{w_start} before:{w_end}")),
+                (f"Google News Autonomous Backfill ({tag})", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"Pony.ai\" OR WeRide OR \"Baidu Apollo\" OR \"Aurora Innovation\" OR Mobileye OR Nuro OR Waabi OR \"self-driving\") after:{w_start} before:{w_end}")),
+                (f"Google News Industrial Robotics Backfill ({tag})", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR Yaskawa OR \"Universal Robots\" OR Symbotic OR \"Amazon Robotics\" OR Intrinsic) after:{w_start} before:{w_end}")),
+                (f"Google News World Model Backfill ({tag})", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"NVIDIA Isaac\" OR \"NVIDIA Cosmos\" OR GR00T OR \"Gemini Robotics\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"Skild AI\" OR \"Field AI\" OR \"Meta FAIR\" robot) after:{w_start} before:{w_end}")),
+                (f"Google News Drones/UAV Backfill ({tag})", _gn_url(f"(\"autonomous drone\" OR Skydio OR Zipline OR \"Joby Aviation\" OR \"Archer Aviation\" OR Anduril OR \"Shield AI\" OR eVTOL OR \"unmanned aerial\") after:{w_start} before:{w_end}")),
+                (f"Google News KR Physical AI Backfill ({tag})", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 레인보우로보틱스 OR 두산로보틱스 OR HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites} after:{w_start} before:{w_end}", "hl=ko&gl=KR&ceid=KR:ko")),
             ])
     else:
         gn_days = max(lookback_days, 3)
         gn_wide = max(lookback_days, 7)
         feeds = [
-            ("Google News Humanoid", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\") {tier_sites} when:{gn_days}d")),
-            ("Google News Autonomous", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"self-driving\" OR \"autonomous vehicle\") {tier_sites} when:{gn_days}d")),
-            ("Google News Industrial Robotics", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR \"warehouse robot\") {tier_sites} when:{gn_wide}d")),
-            ("Google News World Model", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"Nvidia Isaac\" OR \"Nvidia Cosmos\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"embodied AI\") {tier_sites} when:{gn_wide}d")),
-            ("Google News Drones/UAV", _gn_url(f"(\"autonomous drone\" OR \"delivery drone\" OR eVTOL OR \"unmanned aerial\") {tier_sites} when:{gn_wide}d")),
-            ("Google News KR Physical AI", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 산업로봇 OR 월드모델 OR 드론) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) when:{gn_days}d", "hl=ko&gl=KR&ceid=KR:ko")),
+            ("Google News Humanoid", _gn_url(f"(\"humanoid robot\" OR \"Boston Dynamics\" OR \"Figure AI\" OR \"Tesla Optimus\" OR Unitree OR \"Agility Robotics\" OR Apptronik OR \"Sanctuary AI\" OR Agibot OR UBTECH OR \"Neura Robotics\") {tier_sites} when:{gn_days}d")),
+            ("Google News Autonomous", _gn_url(f"(Waymo OR Zoox OR robotaxi OR Wayve OR \"Pony.ai\" OR WeRide OR \"Aurora Innovation\" OR Mobileye OR Nuro OR Waabi OR \"self-driving\") {tier_sites} when:{gn_days}d")),
+            ("Google News Industrial Robotics", _gn_url(f"(\"industrial robot\" OR cobot OR FANUC OR \"ABB Robotics\" OR KUKA OR Yaskawa OR \"Universal Robots\" OR Symbotic OR \"Amazon Robotics\" OR Intrinsic) {tier_sites} when:{gn_wide}d")),
+            ("Google News World Model", _gn_url(f"(\"world model\" OR \"Physical AI\" OR \"NVIDIA Isaac\" OR \"NVIDIA Cosmos\" OR GR00T OR \"Gemini Robotics\" OR \"Physical Intelligence\" OR \"World Labs\" OR \"Skild AI\" OR \"Field AI\") {tier_sites} when:{gn_wide}d")),
+            ("Google News Drones/UAV", _gn_url(f"(\"autonomous drone\" OR Skydio OR Zipline OR \"Joby Aviation\" OR \"Archer Aviation\" OR Anduril OR \"Shield AI\" OR eVTOL OR \"unmanned aerial\") {tier_sites} when:{gn_wide}d")),
+            ("Google News KR Physical AI", _gn_url(f"(휴머노이드 OR 로보택시 OR 자율주행 OR 피지컬 AI OR 보스턴다이내믹스 OR 레인보우로보틱스 OR 두산로보틱스 OR HD현대로보틱스 OR 네이버랩스 OR 오토노머스에이투지 OR 포티투닷 OR 니어스랩 OR 아비커스) {kr_sites} when:{gn_days}d", "hl=ko&gl=KR&ceid=KR:ko")),
             ("Nvidia Newsroom", "https://nvidianews.nvidia.com/releases.xml"),
             ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
             ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
@@ -839,6 +944,7 @@ def build_prompt(
         "- 의료·임상·신약·바이오 AI 기사 (헬스케어 AI 섹터 관할)\n"
         "- 자율주행 기술과 무관한 일반 전기차·완성차 판매량 기사, 단순 주가 중계, 미확인 루머 및 의견 칼럼\n\n"
         "문체·어조 강제 통일 규칙 (어느 모델로 실행되든 반드시 준수):\n"
+        "- 기업명은 반드시 공식 사명 표기(NVIDIA, Arm, FANUC, ABB, KUKA, UBTECH, DJI, Pony.ai, WeRide, 1X Technologies, Unitree Robotics, 현대자동차그룹, 레인보우로보틱스, 네이버랩스 등)를 따르십시오. 빅테크·프론티어 AI 랩은 로보틱스·월드모델·자율주행 발표만 포함하십시오.\n"
         "- summary와 takeaway의 모든 문장은 예외 없이 정중한 격식체('~습니다.', '~입니다.')로만 종결하십시오.\n"
         "- 평서체('~다.', '~했다.', '~된다.', '~있다.'), 개조식('~함', '~임'), 해요체('~요.'), 감정적 과장 수식어는 절대 사용하지 마십시오.\n"
         "- 단정적·과장된 평가 금지: 시연 영상이나 단일 기업의 양산 목표에 대해 '인간 노동을 완전히 대체했다', '완전 자율주행이 완성됐다' 같은 단정 표현을 쓰지 마십시오. '~라고 밝혔습니다', '~를 시연했습니다', '상용 양산 검증이 남아 있습니다'처럼 출처 귀속과 확인 상태를 객관적으로 서술하십시오.\n"
@@ -1133,8 +1239,9 @@ def main(argv: list[str] | None = None) -> int:
     created = 0
 
     for item in candidates:
-        item.summary = enforce_formal_korean_style(item.summary)
-        item.takeaway = enforce_formal_korean_style(item.takeaway)
+        item.title = normalize_official_company_names(item.title)
+        item.summary = normalize_official_company_names(enforce_formal_korean_style(item.summary))
+        item.takeaway = normalize_official_company_names(enforce_formal_korean_style(item.takeaway))
         if item.item_id in reported_map or item.item_id in existing_ids or item.source_url in existing_urls:
             continue
         if not is_clean_item(item):

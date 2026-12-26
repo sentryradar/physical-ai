@@ -16,6 +16,36 @@
       "is_followup": false
     },
     {
+      "id": "AGIBOT-CHIMELONG-101-ROBOT-PARADE-20261225",
+      "title": "AgiBot·창룽, 101대 로봇 피날레 포함한 일일 퍼레이드 개시",
+      "original_title": "",
+      "date": "2026-12-25",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "공식",
+      "topic": "상용화",
+      "summary": "AgiBot이 창룽(Chimelong)과 협력하여 101대의 로봇이 참여하는 피날레 무대를 포함한 일일 퍼레이드를 공식 개시했다고 밝혔습니다. 이번 협력은 연구실이나 제한된 전시 시연을 넘어 대규모 로봇 군집이 매일 반복되는 상업 현장에 투입되었다는 점에서 주목됩니다. 다만 구체적인 투입 기종 구성과 장기 운용 안정성, 수익 모델에 대해서는 추가적인 현장 검증이 남아 있습니다.",
+      "takeaway": "휴머노이드 등 다수 로봇의 군집 제어 기술이 엔터테인먼트·테마파크 등 대면 상업 공간으로 확장되고 있음을 보여줍니다.",
+      "source_name": "AgiBot",
+      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVlpuTVMzajc5cGZ5ZWw4S1VLVks4ZzVSWmxwaXFIeWEzbHJOZmxJT0ZDZUdiZzZPcXppTGVZcVBkSHRQaHA0bm9zVk04RHpaSzJCUjFPSWhZUGJXekVMaTdUQ1pVR3pDTXRkQy13TVRuaE1uSG5GYXB5NThXZzk5ZkFPbk1XbkZ3dkdOMGZNZkdZdWFOUWc?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261226-01",
+      "title": "테슬라 사이버캡 개인 고객 대상 첫 인도 개시",
+      "original_title": "",
+      "date": "2026-12-25",
+      "domain": "자율주행",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "상용화",
+      "summary": "Tesla가 자율주행 로보택시인 사이버캡(Cybercab)을 개인 소유주에게 처음으로 인도하기 시작했습니다. 해당 차량은 운전석과 페달이 없는 완전 무인 구조로 설계되었으며, 무인으로 충전소까지 이동하는 기능을 포함하고 있습니다. 이번 인도는 사이버캡의 상용화 단계로 진입했음을 의미하며, 실제 도로 주행 데이터 수집과 운행 효율성 검증이 본격적으로 이루어질 예정입니다.",
+      "takeaway": "사이버캡의 첫 인도는 테슬라의 무인 로보택시 생태계 구축을 위한 실질적인 상용화 단계의 시작으로 평가됩니다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PaU5UNlBNR2xfNVplaE9RNDRSTmFicENteXh6TVVZYlVseThoUlVaMFVEamM3bTFERHVPMWRlQW44VnJoaU9HUGRmTzFFbXZaOGtyaGw5QzlPdDFmRE5EatIBYEFVX3lxTE9PaU5UNlBNR2xfNVplaE9RNDRSTmFicENteXh6TVVZYlVseThoUlVaMFVEamM3bTFERHVPMWRlQW44VnJoaU9HUGRmTzFFbXZaOGtyaGw5QzlPdDFmRE5Eag?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "WAYVE-20261224-AZURE-NVIDIA",
       "title": "Wayve의 Microsoft Azure 및 NVIDIA GPU 기반 자율주행 Embodied AI 확장",
       "original_title": "Wayve scales embodied AI for autonomous driving with Microsoft Azure and NVIDIA GPUs",
@@ -43,6 +73,21 @@
       "takeaway": "국내 물류·제조 로보틱스 기업이 AI 기반 피킹 로봇 상용화를 통해 고부가가치 시장 진입을 모색하고 있습니다.",
       "source_name": "ZDNet Korea",
       "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE04LTNmUDBtNFdMOGt1TDhRZDNIZUo4Vzdjek5BSkZOVmNLQjg0OHdUVG9GTmVoemNSLXZNdnVyazM1cFlZSEFpbTAxUkFDN25QQkZZX1dB?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ROBOTERA-200M-FUNDING-20261224",
+      "title": "중국 휴머노이드 개발사 ROBOTERA, 2억 달러 이상 투자 유치",
+      "original_title": "Chinese humanoid developer ROBOTERA raises over $200M",
+      "date": "2026-12-24",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "투자",
+      "summary": "중국 휴머노이드 로봇 개발사 ROBOTERA가 2억 달러 이상의 자금을 유치했다고 The Robot Report가 2026년 12월 24일 보도했습니다. 이번 보도는 중국 내 휴머노이드 로봇 개발 기업을 향한 대규모 자본 유입이 이어지고 있음을 보여줍니다. 다만 투자 라운드의 세부 조건, 참여 투자사, 자금의 구체적인 활용 계획 및 향후 양산 일정은 제공된 정보에서 확인되지 않았습니다.",
+      "takeaway": "글로벌 휴머노이드 시장에서 중국 개발사들의 대규모 투자 유치가 지속되며 상용화 경쟁이 심화되고 있습니다.",
+      "source_name": "The Robot Report",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQTXEtU2gwQTZUZXJVNkVuZWR3QnFTMm1maWg0ZkhWQVFFZm1PRHhTSjk0RGVINDEyNFZua1BvaVNuM2hwS2FOcWhES1BwMzkwTG1oRTcyQnNOTnpFSXNtYWR1d3dXVzFyVV9jWS16cEpjTmE4Nl8tYktaMTQ3bS1HMkF3UUV0TVdMMlVLNQ?oc=5",
       "is_followup": false
     },
     {

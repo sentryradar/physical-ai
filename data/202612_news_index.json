@@ -16,6 +16,21 @@
       "is_followup": false
     },
     {
+      "id": "20261226-01",
+      "title": "테슬라 사이버캡 개인 고객 대상 첫 인도 개시",
+      "original_title": "",
+      "date": "2026-12-25",
+      "domain": "자율주행",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "상용화",
+      "summary": "Tesla가 자율주행 로보택시인 사이버캡(Cybercab)을 개인 소유주에게 처음으로 인도하기 시작했습니다. 해당 차량은 운전석과 페달이 없는 완전 무인 구조로 설계되었으며, 무인으로 충전소까지 이동하는 기능을 포함하고 있습니다. 이번 인도는 사이버캡의 상용화 단계로 진입했음을 의미하며, 실제 도로 주행 데이터 수집과 운행 효율성 검증이 본격적으로 이루어질 예정입니다.",
+      "takeaway": "사이버캡의 첫 인도는 테슬라의 무인 로보택시 생태계 구축을 위한 실질적인 상용화 단계의 시작으로 평가됩니다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9PaU5UNlBNR2xfNVplaE9RNDRSTmFicENteXh6TVVZYlVseThoUlVaMFVEamM3bTFERHVPMWRlQW44VnJoaU9HUGRmTzFFbXZaOGtyaGw5QzlPdDFmRE5EatIBYEFVX3lxTE9PaU5UNlBNR2xfNVplaE9RNDRSTmFicENteXh6TVVZYlVseThoUlVaMFVEamM3bTFERHVPMWRlQW44VnJoaU9HUGRmTzFFbXZaOGtyaGw5QzlPdDFmRE5Eag?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "WAYVE-20261224-AZURE-NVIDIA",
       "title": "Wayve의 Microsoft Azure 및 NVIDIA GPU 기반 자율주행 Embodied AI 확장",
       "original_title": "Wayve scales embodied AI for autonomous driving with Microsoft Azure and NVIDIA GPUs",

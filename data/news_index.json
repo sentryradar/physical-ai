@@ -554,6 +554,66 @@
       "source_name": "Bloomberg",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeXo5QTQ4S0JJcnNaTW9kZV9oTzkxajZMVFpRWkN5ZWxRZVZBRnl4cGZyaVkycXJIbEVvbXFmVHJhNzZya3dRbUlNVVZmUzZLNXVEcmxnNFVVbjdFSG5VT3hvaWk4bGExaWR2R19ZVGFoQ09hR01rMWpMUmMxSUxJMnhGWU5hNnY2MGxfbHpBam9QQ2lrTXBEU0lZcUtuVmhxWXJQMEhQS2kyMkNYaGNReHYzMA?oc=5",
       "is_followup": false
+    },
+    {
+      "id": "20261130-ARCHER-MIDNIGHT-LA-FLIGHT",
+      "title": "Archer Aviation 전기 에어택시 Midnight, 로스앤젤레스 비행 개시",
+      "original_title": "",
+      "date": "2026-11-30",
+      "domain": "무인이동체",
+      "region": "해외",
+      "source_type": "공식",
+      "topic": "실증",
+      "summary": "Archer Aviation은 자사의 전기 에어택시 모델인 Midnight가 미국 로스앤젤레스에서 비행을 시작했다고 밝혔습니다. 이번 발표는 Archer Aviation의 공식 채널을 통해 공개된 소식으로, 주요 도심 권역인 로스앤젤레스에서 실제 기체 비행에 돌입했음을 의미합니다. 다만 공개된 자료에는 구체적인 비행 경로, 총 비행 시간, 상업 운항 개시 시점 및 규제 기관의 추가 승인 현황은 포함되지 않았습니다. 향후 상용 에어택시 서비스 전환을 위해서는 지속적인 비행 검증과 항공 당국의 안전 인증 절차가 남아 있습니다.",
+      "takeaway": "주요 도심인 로스앤젤레스에서의 비행 개시는 전기 에어택시(eVTOL)의 상용화 검증 단계가 진행 중임을 보여줍니다.",
+      "source_name": "Archer Aviation",
+      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTk05bFlyMWxTS0p5TFVZdURCXzJBYlVuU0EwM0VDYW1RV3BoN3JWZi1lOGR6QlQxR2N1M2F0OHN3UWM1ZkE5Q19KbDJuSm1vS2ZpcTZDQzZvTHZvV2hPNmhsQUVuVXhqU3VaeUJqbkVLMnNCbWo5MWZVdS1YeXpvUFNtOXBmS3FFRjhLdFZ3cGpFR0g0TlpiLXJCNk5KLTZZNGhGLVZIOFB2dVJ0US0td1duYkRfMnZJNnJyOXFVVUljdEhlRjBR?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261130-ABB-RIETUVA-TIMBER-AUTOMATION",
+      "title": "ABB Robotics·VMG Technics, 리투아니아 Rietuva 목재 패널 생산 95% 자동화",
+      "original_title": "",
+      "date": "2026-11-30",
+      "domain": "산업로보틱스",
+      "region": "해외",
+      "source_type": "공식",
+      "topic": "상용화",
+      "summary": "ABB는 자사 로보틱스 부문(ABB Robotics)과 VMG Technics가 리투아니아에 위치한 Rietuva의 신규 시설에서 목재 벽체 패널 생산 공정의 95%를 자동화하도록 지원했다고 밝혔습니다. 이번 사례는 ABB Robotics가 파트너사인 VMG Technics와 협력해 건축용 목재 패널 제조 현장에 자동화 솔루션을 적용한 공식 발표입니다. 후보 정보에는 구체적인 로봇 투입 대수나 설비 투자 금액, 가동 세부 일정 등은 명시되지 않았습니다. 제조 공정 전반의 자동화 비중을 높인 실증·적용 사례로서, 향후 실제 생산성 및 운영 안정성 검증 결과가 주목됩니다.",
+      "takeaway": "전통 건축·목재 제조 분야에서도 산업용 로보틱스를 통한 고정밀·고비중 공정 자동화 적용이 확대되고 있습니다.",
+      "source_name": "ABB",
+      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOZzRKZTFpdzVIcmctUTBHZEVaTmlMWHo4aXl1Mjl2M2F6blEtTFZjX0otOS10UEd3U3ZVcFFEMldMM2RhdWY4Z1BtVkxNUG9KX3ZrOHVMUVNOM3JLRWtkeWpERl9DYWVQNlE2dzh3R1M5andkSktZRV9reDlyVzJkbTgydjVhSkR4ZjZvQklyV0VfRlRFdkJrQWVpU3ZQZjBMTFU2WVJ4NDltbTdRRUN0cnJxRU9vTFlLWmJYUEE1YkJXMUhlM1cwZjFDZjRfYVBLLWowUmpzeE5kODN6UlpteGREcGFFbEtPaWFTRF9jd3d5cTVVOWswdVJMSXJKRzN4T0IyajVhNA?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "WAYMO-RECALL-20261120",
+      "title": "Waymo, 폐쇄 도로 및 수동 교통 제어 대응 오류로 자율주행 차량 리콜",
+      "original_title": "Waymo recalls self-driving cars over closed freeway lanes, manual traffic control",
+      "date": "2026-11-20",
+      "domain": "자율주행",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "안전규제",
+      "summary": "Waymo가 고속도로 폐쇄 구간이나 수동 교통 제어 상황에서 자율주행 차량이 적절하게 대응하지 못하는 문제가 발견되어 리콜을 실시했습니다. 해당 결함은 도로 공사 등으로 인해 차선이 폐쇄되었을 때 차량이 경로를 오인하거나 정체 상황에서 비정상적으로 작동할 가능성을 포함하고 있습니다. Waymo는 소프트웨어 업데이트를 통해 해당 시스템의 인지 및 판단 능력을 개선하여 안전성을 확보할 계획이라고 밝혔습니다.",
+      "takeaway": "자율주행 시스템의 예외 상황 대응 능력이 상용화 확대의 핵심 안전 과제로 남아 있음을 시사합니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTlhWdHBVZmpJb2tVT2NkNzBsSlE3V190NnozVjVsdTc3NGJhYlY1ZE4weXplUmVXYjF5c2VZeWFLTmtSa05TRlRwUTFXVDZrYmFOcHh2a1psQ19XeVlFeFZMR0ltdHNGS3dWcE5hR1otUmZGakdRblpwRENQdnB5MGllYmhFZElhYkU0YUxQYy1kemVxSDhJa2ZwNWs2NjlHRXVNTElhQnJYeEpoeGltZ2dhckZfLXBkNkUwMkc0ZWlla3QxWXRKQUN2SWlQZw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "HD-HYUNDAI-ROBOTICS-GIANT-ROBOT-20261119",
+      "title": "HD현대로보틱스, 국내 최초 1톤 가용 하중 초대형 로봇 공급",
+      "original_title": "",
+      "date": "2026-11-19",
+      "domain": "산업로보틱스",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "제품출시",
+      "summary": "HD현대로보틱스가 가용 하중 1톤에 달하는 국내 최초의 초대형 산업용 로봇을 공급했습니다. 이 로봇은 초고중량물을 정밀하게 핸들링할 수 있도록 설계되어 대형 부품 조립이나 중량물 운반 공정에 투입될 예정입니다. 기존의 중량물 처리 방식에서 벗어나 자동화 설비를 통해 생산 효율성과 작업 안전성을 동시에 높이는 것을 목표로 하고 있습니다.",
+      "takeaway": "국내 산업용 로봇 시장에서 초고중량물 핸들링 자동화 기술의 실증 단계가 구체화되고 있습니다.",
+      "source_name": "한국경제",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0SmttMUVQYS1qdWp6R1BkT3J3U3VaT3N3R28xYzVacHFRaEhEVGVMYkFGSUtVRmdvaWR0Rk5TbXZqTmU2dlFUa19nbDBSa1A5RVMxMjBMdmVwZw?oc=5",
+      "is_followup": false
     }
   ]
 }

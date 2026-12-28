@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "20261228-DOOSAN-ROBOTICS-NVIDIA-CES",
+      "title": "두산로보틱스, CES서 NVIDIA 협업 AI 연마 로봇 첫 공개",
+      "original_title": "",
+      "date": "2026-12-28",
+      "domain": "산업로보틱스",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "제품출시",
+      "summary": "두산로보틱스가 CES에서 NVIDIA와 협업한 AI 연마 로봇을 처음 공개할 예정이라고 연합뉴스가 보도했습니다. 이번 공개는 두산로보틱스가 NVIDIA의 기술과 결합한 산업용 AI 로봇 솔루션을 선보이는 자리로 확인되었습니다. 다만 구체적인 로봇 제원이나 양산 일정, 상용화 적용 범위 등은 제공된 보도 내용에 포함되지 않았습니다. 향후 실제 전시 현장에서의 성능 검증 및 상용 적용 계획에 대한 추가 확인이 필요합니다.",
+      "takeaway": "국내 산업용 로봇 기업의 NVIDIA 협업 AI 연마 로봇 공개는 제조 공정 자동화에서의 피지컬 AI 적용 확대를 보여주는 사례입니다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ydzAzZW91em5RWE1qQ0dWYmlMbUFoSVVmLXhwdzFrTWlvUWNMM3o1aDNlaWpNaXZzNXJRVU1CWnZTa3AyUmszR1FQeEVDeGt2YXFjWkJFWm82VzTSAWBBVV95cUxQaEtMTExLMFptVDlVTjNyUEtnYlpJRUNYaUZaeXJEcFBZZGwtN3h1Z3JKd3NJczB2cWxEdzZuWGlGai02ZV9NYk9fMzA3dExRODRuVjctMDFBeDJYZUViM1g?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "AV-GANGNAM-TMONEYGO-20261227",
       "title": "강남 심야 자율주행택시 호출 플랫폼 확장",
       "original_title": "",

@@ -46,6 +46,21 @@
       "is_followup": false
     },
     {
+      "id": "MARS-AUTO-US-ARR-42B-KRW",
+      "title": "마스오토, 미국 자율주행 화물운송 연간 반복매출 42억 원 돌파",
+      "original_title": "",
+      "date": "2026-12-28",
+      "domain": "자율주행",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "상용화",
+      "summary": "자율주행 트럭 스타트업 마스오토가 미국 시장에서 자율주행 화물운송 사업을 통해 연간 반복매출(ARR) 42억 원을 돌파했습니다. 국내 자율주행 기업이 북미 물류 현장에서 실질적인 반복 매출 규모를 확보한 사례로 확인되었습니다. 다만 구체적인 운행 노선 수나 투입 차량 대수 등 세부 운영 지표는 기사 본문에 별도로 공개되지 않았습니다.",
+      "takeaway": "국내 자율주행 스타트업이 북미 상용 화물운송 시장에서 초기 매출 기반을 확보하고 있음을 보여줍니다.",
+      "source_name": "한경매거진",
+      "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9JQnZSRUQtbHNscjlRYkxxNnJzWVlGRG5KdUZIZ21jSTl4b2VjdEduMXhpazBRNEJ0U1BmYmZlRG5TS3hPXzZ5MkYxd19yUU16c09ZNFQ0eS1LVzUzTnJ4U1lLY1J5dXhzVFVJ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "20261228-DOOSAN-ROBOTICS-NVIDIA-CES",
       "title": "두산로보틱스, CES서 NVIDIA 협업 AI 연마 로봇 첫 공개",
       "original_title": "",

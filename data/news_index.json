@@ -1,6 +1,51 @@
 {
   "items": [
     {
+      "id": "ZHIPINGFANG-HUMANOID-COMMERCIALIZATION-20261228",
+      "title": "중국 즈핑팡, 제조·리테일 현장 휴머노이드 상용화 추진",
+      "original_title": "",
+      "date": "2026-12-28",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "상용화",
+      "summary": "중국 휴머노이드 기업 즈핑팡이 제조 및 리테일 현장에서 휴머노이드 로봇의 상용화를 추진하고 있다고 지디넷코리아가 2026년 12월 28일 보도했습니다. 이 회사는 산업 제조 공정과 일반 소비자 접점인 리테일 공간을 주요 적용처로 삼아 사업화를 진행 중인 것으로 전해졌습니다. 구체적인 투입 대수와 상용 양산 일정은 공개되지 않아 실제 현장 성과에 대한 후속 확인이 필요합니다.",
+      "takeaway": "중국 휴머노이드 스타트업들이 제조업과 리테일 분야를 동시에 겨냥하며 실전 배치 경쟁을 확대하고 있습니다.",
+      "source_name": "ZDNet Korea",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAycWNXc29GWW5fMHk1dnBuLWV4a1N5Q3kzZGZYM0V6UTliYlNfWU1OUVY2UjNQVVEzMnN0bnVtZjM4b3dVNTRrb0pCdzNxRkpTQm1ERzRB?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "UBTECH-MOLLYTEA-ROBOT-TEA-STORE-20261228",
+      "title": "UBTECH·Mollytea, 임바디드 인텔리전스 로봇 티 음료 플래그십 매장 오픈",
+      "original_title": "UBTech x Mollytea Launch World's First Embodied Intelligent Robot Tea Beverage Flagship Store | The Frontline",
+      "date": "2026-12-28",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "상용화",
+      "summary": "중국 로보틱스 기업 UBTECH가 음료 브랜드 Mollytea와 협력해 세계 최초의 임바디드 인텔리전스(체화 지능) 로봇 티 음료 플래그십 매장을 열었다고 36Kr이 2026년 12월 28일 보도했습니다. 이번 매장은 물리적 공간에서 로봇이 실제 음료 제조 및 응대 업무를 수행하는 리테일 상용화 사례로 소개됐습니다. 다만 단일 플래그십 매장의 초기 운영 단계인 만큼, 향후 매장 확대 가능성과 연속 운영 안정성에 대한 추가 검증이 남아 있습니다.",
+      "takeaway": "휴머노이드 및 임바디드 AI 기술이 공장 외에 일반 소비자 대상 리테일 매장으로 적용 범위를 넓히는 흐름을 보여줍니다.",
+      "source_name": "36Kr",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBCcTZ3WTM2MDRreGMyQ25CUnpjcEZ5TWEzQ3lMR050NEl6VWZIRGliVHhKMHgtWmZycUQ3cHhLT2l3VHM2bGJ0cmdpT2lWNndlbF9F?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ROK-ARMY-AJOU-DEFENSE-PHYSICAL-AI-20261228",
+      "title": "대한민국 육군·아주대, 음성 지시 기반 국방 피지컬 AI 연구성과 공개",
+      "original_title": "",
+      "date": "2026-12-28",
+      "domain": "산업로보틱스",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "실증",
+      "summary": "대한민국 육군과 아주대학교가 음성으로 지시하면 로봇이 물리적으로 움직이는 국방 피지컬 AI 연구성과를 공개했다고 전자신문이 2026년 12월 28일 보도했습니다. 이번 연구는 자연어 명령을 로봇의 실제 동작으로 연결하는 체화 지능 기술을 국방 분야에 적용하려는 시도로 평가됩니다. 연구 단계의 성과 공개인 만큼, 실제 작전 환경에서의 신뢰성 확보와 전력화 검증 과정이 남아 있습니다.",
+      "takeaway": "국내 국방 분야에서도 자연어 인터페이스와 물리적 제어 기술을 결합한 피지컬 AI 연구개발이 본격화되고 있습니다.",
+      "source_name": "전자신문",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAtaDBLeEtNOGE1MjdPZG9IWDVwOU5fM2NuTXBjVDRqMkxnRFhadWVXWHNXczRMeFJLN3MzMjhRM1BLQnJteW9TMFFfQldnUQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "20261228-DOOSAN-ROBOTICS-NVIDIA-CES",
       "title": "두산로보틱스, CES서 NVIDIA 협업 AI 연마 로봇 첫 공개",
       "original_title": "",

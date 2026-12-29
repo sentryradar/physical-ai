@@ -511,6 +511,22 @@
       "published_date": "2026-12-28",
       "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfLVFGNHZSZjJsVURjZUE4WDhHS3MzSHZ5RUx3bzZ5WVFkMWFRRnpJZkxlSXdPZ1dEdTh0R1VEc2toYV9zRjZJYUNFd2RLZE0wWi1RZHJBaWdtVlXSAWBBVV95cUxNYVhWaTRVSDVSSFRkak5QZXBwOXFyd2VhaHpaSWFaN3JJUl92TVVvcHliQkpsZnU3M05nLURvUXB0UVhFN3V3dUJjVFFCUXByVlRpQ1hJRGFhaHlnTVc4VV8?oc=5",
       "recorded_at": "2026-12-28T21:28:11.363247+00:00"
+    },
+    "NAVER-D2SF-OPENGRAPHLABS-INVESTMENT-20261229": {
+      "story_key": "NAVER-D2SF-OPENGRAPHLABS-INVESTMENT",
+      "domain": "월드모델",
+      "title": "네이버 D2SF, 피지컬 AI 스타트업 오픈그래프랩스 신규 투자 단행",
+      "published_date": "2026-12-29",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TbzRnMTNLWkRfVGw4WE5WY0R5bm5Vc21DZy1LQTRZb3lfdnZlM3BDMGJYSEp0Qm8zbHNVWTFPTlhYX2tHS1M0NjdGaVFTQUctWHd6Rl9naXlFRVXSAWBBVV95cUxPeUpSTzJWMFQxRUpDZWppdWtvNjMwR1dTYWdnZ1VkcVJWbk5fODNaU3lCWTBueFlEcFp0X3llUHliSjhyWHotMEEwcDVtTklxMHBaT0xweFptX0pyT2ZubnA?oc=5",
+      "recorded_at": "2026-12-29T03:53:13.133143+00:00"
+    },
+    "NEUROMEKA-CES2027-HUMANOID-PARTS-20261229": {
+      "story_key": "NEUROMEKA-CES2027-HUMANOID-PARTS",
+      "domain": "산업로보틱스",
+      "title": "뉴로메카, CES 2027서 휴머노이드 정밀 부품 조작 기술 시연 계획 발표",
+      "published_date": "2026-12-29",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWMngwbG5yamlkQnlkTTl6eDNoanVKaHJNRmRXajhZU1BCZnBGQVNxdDQtVk1ZNVRHWXM5OW1nTzB6NFF3R1hSckdZMWFaZw?oc=5",
+      "recorded_at": "2026-12-29T03:53:13.133143+00:00"
     }
   },
   "seen_urls": {
@@ -1075,6 +1091,15 @@
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5PUm9EYVZJX3o2OU92MjZWVF9rdW9hR0U4TTZFR2dGQ2JTbG5XZWNJR25MMGhfMmkxcnlPR05rZU45eXdyZUIzU3VTM0o5QQ?oc=5": "2026-12-29T00:28:10.593341+00:00",
     "https://news.google.com/rss/articles/CBMic0FVX3lxTE8yM3ZNUFJMdTJ1REx4c0ZvanpkeksweDF6cEZzN2FLZVU2c3ZiOXdLYm1ZUXhndEJzX1YtNW42QXNhdzNJdDhzN2Zuc0pGTWllVW1Rd09wUDV0eC10U25ZOFFUUncxbTNXS3RMS3ljTmRZTlk?oc=5": "2026-12-29T00:28:10.593341+00:00",
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ueE9HeHFTejVNSmtCZE5hZVE3N29EcEpYajdyQWFqZG0tZ3I4bTdTd09DNE1hdUZrZkJWNWJSMGdoZnV3bzZzWGNMcEd5UQ?oc=5": "2026-12-29T01:28:12.506206+00:00",
-    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE40VzJWZ25iWTlVQXBtSnBSMnl4VndxbDQ4bGxYclk0TFlFOFFRbGRjN29HRmxhYm96bm9YTzNENlp2Mi02RDN2NFVHZ2lNN0NpdVE?oc=5": "2026-12-29T01:28:12.506206+00:00"
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE40VzJWZ25iWTlVQXBtSnBSMnl4VndxbDQ4bGxYclk0TFlFOFFRbGRjN29HRmxhYm96bm9YTzNENlp2Mi02RDN2NFVHZ2lNN0NpdVE?oc=5": "2026-12-29T01:28:12.506206+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TbzRnMTNLWkRfVGw4WE5WY0R5bm5Vc21DZy1LQTRZb3lfdnZlM3BDMGJYSEp0Qm8zbHNVWTFPTlhYX2tHS1M0NjdGaVFTQUctWHd6Rl9naXlFRVXSAWBBVV95cUxPeUpSTzJWMFQxRUpDZWppdWtvNjMwR1dTYWdnZ1VkcVJWbk5fODNaU3lCWTBueFlEcFp0X3llUHliSjhyWHotMEEwcDVtTklxMHBaT0xweFptX0pyT2ZubnA?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWMngwbG5yamlkQnlkTTl6eDNoanVKaHJNRmRXajhZU1BCZnBGQVNxdDQtVk1ZNVRHWXM5OW1nTzB6NFF3R1hSckdZMWFaZw?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9BWjg4R2JEalBTNElQTWlDRTdaWjZpQkh6YVJTRXpvekhiSGhETVJ5MmRFTGJzeGlzc01LVnBmUF8yV2VoZkI2YnR2X3BNVzI0S2UwMEx3?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAwektHU2paZWNXbHhLWkF2ZGdrY2taUEozWmpMbmVPU1ZUdWZ4V0dhakU1Z2IwRVhJRWkzSm5jdDV2WXpOaFdfYmZ0a0EtcURsS2c?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1TZnN3LW81VFFmZ2pFdTkxNG94RjNYcDV0SmdxUy1ZeW1zUUI4T2h6RWt5YlhidGcyY0JLdW01c1FDR2p6OTh4V1F0ZUNkUQ?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1HX0p3Z3p5LVVPQmhZUWRGT2lSYnk3YjlsYmtEak9ycWxIYlFuV1hyUUQtSFJFblRhM2lZYXFEV0ZYdlBGMFp4OVZFcW1vUzQ?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE01SGhsNnNyRUJaWUgxeUF4QnpRMU9iWkV2UmJXeExCVkxiYmlmUEdaUzFuT1JzRFpNOG9DSXFIS1VMNkg3MGYyTFJ6SlVsc0s4V0E?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TeFp2RWJrYkEzNG0tS3ByRXVBeHYwUDhwWklhQXRabG9LcFZ3ZnpvMnZURkNwd28xR1doWkE5MTNaZ2ZNQmNLZFB1OUtIN2tRSjBBVnBnVC1jV1XSAWBBVV95cUxONVRtbHNyazI0dUhXbl9CdE0weTJLTlp6LVdTVUNwck92VEFaclpWM0Y1M3N1akdLNXBDUDhyOEF4LW9ua1BBaHhObkJOdUdZZnN4VWpTcjJqYWhNX01ueE4?oc=5": "2026-12-29T03:53:13.133143+00:00",
+    "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5zQXpwMURWRmhYWGIwRGlLU0ZqbzNwdzZSZVVHZndOU1VMR3dSTW83dThlR0tzYWtsMUJIeERuRzBaQnIzdWc?oc=5": "2026-12-29T03:53:13.133143+00:00"
   }
 }

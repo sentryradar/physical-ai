@@ -1,6 +1,36 @@
 {
   "items": [
     {
+      "id": "NEUROMEKA-CES2027-HUMANOID-PARTS-20261229",
+      "title": "뉴로메카, CES 2027서 휴머노이드 정밀 부품 조작 기술 시연 계획 발표",
+      "original_title": "",
+      "date": "2026-12-29",
+      "domain": "산업로보틱스",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "제품출시",
+      "summary": "국내 로봇 제조기업 뉴로메카가 CES 2027에서 휴머노이드 로봇 부품 취급 기술을 공개한다고 밝혔습니다. 해당 기술은 휴머노이드 조립 및 정밀 제조 공정에 적용 가능한 산업용 로봇 자동화 솔루션입니다. 뉴로메카는 고정밀 협동로봇 제어 기술을 기반으로 휴머노이드 생산 라인 타깃 시장을 공략할 계획입니다.",
+      "takeaway": "휴머노이드 양산 체제 전환 흐름에 발맞추어 로봇 전용 부품 조립 자동화 시장 선점 경쟁이 활발해지고 있습니다.",
+      "source_name": "전자신문",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWMngwbG5yamlkQnlkTTl6eDNoanVKaHJNRmRXajhZU1BCZnBGQVNxdDQtVk1ZNVRHWXM5OW1nTzB6NFF3R1hSckdZMWFaZw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "NAVER-D2SF-OPENGRAPHLABS-INVESTMENT-20261229",
+      "title": "네이버 D2SF, 피지컬 AI 스타트업 오픈그래프랩스 신규 투자 단행",
+      "original_title": "",
+      "date": "2026-12-29",
+      "domain": "월드모델",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "투자",
+      "summary": "네이버 D2SF가 피지컬 AI 스타트업 오픈그래프랩스에 신규 투자를 진행했습니다. 오픈그래프랩스는 물리적 환경 데이터를 기반으로 로보틱스 및 물리 지능 파운데이션 기술을 개발하는 기업입니다. 네이버는 이번 투자를 통해 미래 피지컬 AI 기술 생태계 조성과 로보틱스 연계 역량을 강화할 방침입니다.",
+      "takeaway": "국내 빅테크 기업들이 피지컬 AI 파운데이션 모델 및 물리 지능 스타트업에 대한 전략적 투자를 본격화하고 있습니다.",
+      "source_name": "연합뉴스",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TbzRnMTNLWkRfVGw4WE5WY0R5bm5Vc21DZy1LQTRZb3lfdnZlM3BDMGJYSEp0Qm8zbHNVWTFPTlhYX2tHS1M0NjdGaVFTQUctWHd6Rl9naXlFRVXSAWBBVV95cUxPeUpSTzJWMFQxRUpDZWppdWtvNjMwR1dTYWdnZ1VkcVJWbk5fODNaU3lCWTBueFlEcFp0X3llUHliSjhyWHotMEEwcDVtTklxMHBaT0xweFptX0pyT2ZubnA?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ZHIPINGFANG-HUMANOID-COMMERCIALIZATION-20261228",
       "title": "중국 즈핑팡, 제조·리테일 현장 휴머노이드 상용화 추진",
       "original_title": "",

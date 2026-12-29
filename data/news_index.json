@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "XPENG-IRON-MASS-PRODUCTION-20261229",
+      "title": "XPeng, 휴머노이드 로봇 IRON으로 2027년 1월 양산 시작",
+      "original_title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "date": "2026-12-29",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "양산",
+      "summary": "중국 전기차 제조사 XPeng의 하오펑허 CEO는 인터뷰를 통해 휴머노이드 로봇 IRON의 양산을 2027년 1월부터 시작한다고 밝혔습니다. 그는 휴머노이드 로보틱스 사업이 3~4년 내에 자동차 사업보다 더 많은 수익을 창출할 것이라고 전망했습니다. XPeng은 자율주행 기술의 약 75%를 로봇에 적용하여 내비게이션, 장애물 회피, AI 컴퓨팅 인프라를 공유하고 있습니다. 또한 차량과 로봇의 컴퓨팅 요구사항에 최적화된 자체 AI 칩을 개발하여 성능을 향상시키고 개발 속도를 속도를 높이고 있습니다.",
+      "takeaway": "자율주행 기술과 VLA 시스템의 통합을 통해 자동차 제조사들의 휴머노이드 양산 체제로의 전환이 가속화될 것으로 보입니다.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "is_followup": false
+    },
+    {
       "id": "NEUROMEKA-CES2027-HUMANOID-PARTS-20261229",
       "title": "뉴로메카, CES 2027서 휴머노이드 정밀 부품 조작 기술 시연 계획 발표",
       "original_title": "",

@@ -527,6 +527,22 @@
       "published_date": "2026-12-29",
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBWMngwbG5yamlkQnlkTTl6eDNoanVKaHJNRmRXajhZU1BCZnBGQVNxdDQtVk1ZNVRHWXM5OW1nTzB6NFF3R1hSckdZMWFaZw?oc=5",
       "recorded_at": "2026-12-29T03:53:13.133143+00:00"
+    },
+    "20261229-01": {
+      "story_key": "CHINA-ROBOTAXI-ABU-DHABI-EXPANSION",
+      "domain": "자율주행",
+      "title": "중국 로보택시, 아부다비 진출 가속",
+      "published_date": "2026-12-29",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFByUDNKQ05hU09HSHpWa2lDSXBkOTRjUnJhMzRHcEdSOGVDdTRMbUtQaUJrVXppdzNuaVJFOEFxaEh5eTdIZ0NlN1NHVmJBeC03TEhN?oc=5",
+      "recorded_at": "2026-12-29T08:28:09.007240+00:00"
+    },
+    "20261229-02": {
+      "story_key": "AI-SAPIENS-HUMANOID-SHIPMENT-PREP",
+      "domain": "휴머노이드",
+      "title": "휴머노이드 AI사피엔스 출고 준비",
+      "published_date": "2026-12-29",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YMTE0c3FLOE1vS016Yy1YN2FnUGlTVFdtbFJvaV95bUx3Y0stTnlXMTJJVGUxdnZreUtIX0pRVHJIWjgzN2RmekMzaHl5WGVXWTk0WFJfblR1MWUtazg3b9IBYEFVX3lxTE9YMTE0c3FLOE1vS016Yy1YN2FnUGlTVFdtbFJvaV95bUx3Y0stTnlXMTJJVGUxdnZreUtIX0pRVHJIWjgzN2RmekMzaHl5WGVXWTk0WFJfblR1MWUtazg3bw?oc=5",
+      "recorded_at": "2026-12-29T08:28:09.007240+00:00"
     }
   },
   "seen_urls": {
@@ -1109,6 +1125,8 @@
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5JSnVVUmNqUmtxUG9yRzV5MVB5Q1JIUGtFMkQ4YV9HeU5lN1lvZkI0OVA4MW1uVV9Hc1hleXFSRGhOUm94NUFVM05mZUJIVnh4ZVE?oc=5": "2026-12-29T06:28:27.913542+00:00",
     "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NdWxoOG5NUUo5OWxhVE93ZjVhNzlMMEttM1B1R0F4VjhmZUl0SDBUTi1XVHpKbXo5TTFsbnZ2YUpRRE9sQk4wSEVZeHQyemxBNmhBSnR3?oc=5": "2026-12-29T06:28:27.913542+00:00",
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1hYlJqeUNWT2NyTHZvV01PdkkyOTFqdXB3SUY5RzBrZkhrd0tmTWdiU2MzNUo4NFN3Mlc2R1JoNEFJM0VCM2FuQ1l5bUJ4dUIyclE?oc=5": "2026-12-29T06:28:27.913542+00:00",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9yQnM2aWtKZjRaUllobzQxR0t6dHNaMGJta09wUktnX0E3VTJpcE9LSE9fZFlxb1JWZVpNbnZlT04yaEh6M2FzZHVxekMxQQ?oc=5": "2026-12-29T07:28:07.960317+00:00"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9yQnM2aWtKZjRaUllobzQxR0t6dHNaMGJta09wUktnX0E3VTJpcE9LSE9fZFlxb1JWZVpNbnZlT04yaEh6M2FzZHVxekMxQQ?oc=5": "2026-12-29T07:28:07.960317+00:00",
+    "https://news.google.com/rss/articles/CBMiU0FVX3lxTFByUDNKQ05hU09HSHpWa2lDSXBkOTRjUnJhMzRHcEdSOGVDdTRMbUtQaUJrVXppdzNuaVJFOEFxaEh5eTdIZ0NlN1NHVmJBeC03TEhN?oc=5": "2026-12-29T08:28:09.007240+00:00",
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YMTE0c3FLOE1vS016Yy1YN2FnUGlTVFdtbFJvaV95bUx3Y0stTnlXMTJJVGUxdnZreUtIX0pRVHJIWjgzN2RmekMzaHl5WGVXWTk0WFJfblR1MWUtazg3b9IBYEFVX3lxTE9YMTE0c3FLOE1vS016Yy1YN2FnUGlTVFdtbFJvaV95bUx3Y0stTnlXMTJJVGUxdnZreUtIX0pRVHJIWjgzN2RmekMzaHl5WGVXWTk0WFJfblR1MWUtazg3bw?oc=5": "2026-12-29T08:28:09.007240+00:00"
   }
 }

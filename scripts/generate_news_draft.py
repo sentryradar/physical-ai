@@ -949,7 +949,9 @@ def build_triage_prompt(active_story_keys: list[str], candidates: list[dict[str,
         "자율주행 로보택시·FSD·상용 운행 인허가(Waymo, Zoox, Tesla, Baidu Apollo, Wayve 등), 물류·제조용 산업로보틱스 및 협동로봇(FANUC, ABB, KUKA, 현대차그룹 등), "
         "로봇 파운데이션 모델·VLA·월드모델·물리 시뮬레이션(Nvidia Isaac/Cosmos, Physical Intelligence, World Labs 등), "
         "자율 드론·UAM·무인 선박/지상차량 등 무인이동체, 로보틱스 안전 규제·대규모 투자·상용화 파트너십\n"
-        "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n\n"
+        "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n"
+        "- [공식 출시 및 안전·리콜 사고 보호] source_tier가 'tier1_official'인 공식 발표(신규 로봇·모델·상용화·인허가)는 기존 유사 기사와 대상 모델·서비스가 다르면 별도 신규 사건으로 반드시 선택하십시오. "
+        "또한 자율주행·로봇·드론 관련 안전 사고, 리콜, 규제 조사, 사이버 보안 침해 기사도 반드시 포함하십시오.\n\n"
         "[2. 제외 기준 (Exclude)]\n"
         "- 순수 텍스트·챗봇·코딩·검색 등 소프트웨어 전용 프론티어 AI 모델 기사 (프론티어 AI 섹터 관할)\n"
         "- GPU·파운드리·메모리·노광장비 등 반도체 칩 제조·공급망 전용 기사 (반도체 섹터 관할)\n"
@@ -1263,6 +1265,11 @@ def main(argv: list[str] | None = None) -> int:
         end_date=end_date,
         ignore_seen_cache=ignore_seen_cache,
     )
+    candidate_source_by_url = {
+        str(cand.get("url", "")).strip(): str(cand.get("source_name", "")).strip()
+        for cand in rss_candidates
+        if cand.get("url") and cand.get("source_name")
+    }
     if not rss_candidates:
         print("No new Physical AI candidates detected; skipping Gemini call.", flush=True)
         return 0
@@ -1409,7 +1416,10 @@ def main(argv: list[str] | None = None) -> int:
             "id": item.item_id, "title": display_title, "original_title": strip_publisher_suffix(item.original_title, item.source_name, item.source_url),
             "date": item.published_date, "domain": item.domain, "region": item.region, "source_type": item.source_type,
             "topic": clean_topic, "summary": item.summary, "takeaway": item.takeaway,
-            "source_name": normalize_publisher_name(item.source_name, item.source_url),
+            "source_name": normalize_publisher_name(
+                candidate_source_by_url.get(item.source_url, item.source_name),
+                item.source_url,
+            ),
             "source_url": item.source_url, "is_followup": is_followup,
         })
         existing_ids.add(item.item_id)

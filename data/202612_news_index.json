@@ -346,6 +346,21 @@
       "is_followup": false
     },
     {
+      "id": "TESLA-EMAG-ASSET-ACQUISITION",
+      "title": "테슬라의 독일 EMAG 자산 인수를 통한 로봇 부품 내재화",
+      "original_title": "",
+      "date": "2026-12-24",
+      "domain": "휴머노이드",
+      "region": "해외",
+      "source_type": "뉴스",
+      "topic": "양산",
+      "summary": "테슬라가 독일의 공작기계 전문 기업인 EMAG의 자산을 인수하는 승인을 받았습니다. 이번 인수를 통해 테슬라는 휴머노이드 로봇인 옵티머스(Optimus)의 핵심 부품 제조 공정을 내재화하여 생산 효율성을 높이고 원가를 절감할 계획입니다. 로봇 부품의 자체 생산 체계를 구축함으로써 대량 양산 체제로의 전환을 가속화하려는 전략으로 분석됩니다.",
+      "takeaway": "핵심 부품의 내재화를 통해 휴머노이드 로봇의 양산 비용 절감과 공급망 안정성을 확보하려는 시도로 보입니다.",
+      "source_name": "전자신문",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5XNEVnaDBBVlRrM09mUEtwUG1HZ2lnXzFPQzlPM25EbXZuUXRoVThzbE1wekh0SGRtVWVfcEhIVU0tNk9CbElQX0NnamdVQQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ROBOTERA-200M-FUNDING-20261224",
       "title": "중국 휴머노이드 개발사 ROBOTERA, 2억 달러 이상 투자 유치",
       "original_title": "Chinese humanoid developer ROBOTERA raises over $200M",
@@ -613,6 +628,21 @@
       "takeaway": "Waymo의 다중 도시 확장 발표는 자율주행 로보택시의 상용화 권역이 본격적으로 넓어지고 있음을 시사합니다.",
       "source_name": "Waymo",
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9nSjBPQVVkdjVrX2ZFOVZVNk80aHZjdWNSQmlhLUJGUnA3a0FKWWhQaFo2SjVOd3huX2Mxc0pCZ2oxQ2t5LUNlSlRCNEFyeGNYS0Y5YXUzN1ViT284VUJHLQ?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "WORLD-LABS-MARTEL-3D-GENERATOR",
+      "title": "World Labs의 3D 월드 생성 모델 Martel 공개",
+      "original_title": "Martel: A Persistent 3D World Generator",
+      "date": "2026-12-21",
+      "domain": "월드모델",
+      "region": "해외",
+      "source_type": "공식",
+      "topic": "파운데이션",
+      "summary": "World Labs가 지속성 있는 3D 월드 생성기인 Martel을 공개했습니다. Martel은 현실 세계의 물리적 특성을 반영하여 일관성 있게 3D 공간을 생성하고 유지하는 기술을 구현했습니다. 이는 피지컬 AI가 가상 환경에서 정밀한 시뮬레이션을 수행하고 학습할 수 있는 고도화된 월드 모델의 기반이 될 것으로 전망됩니다.",
+      "takeaway": "물리적 일관성을 갖춘 3D 환경 생성 기술은 로봇 학습을 위한 고품질 합성 데이터 생성 및 시뮬레이션 효율을 높일 것입니다.",
+      "source_name": "World Labs",
+      "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9Oam9RTVp0MWdZX0o3dlhiSWllUnpUX0MzX1B6c3AwT1dxOFF4NWpIc3dUUDdEYmFSNDF1OWV3R0NhSmVjWWk4?oc=5",
       "is_followup": false
     },
     {

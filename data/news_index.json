@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "ROBOTIS-CES2027-HUMANOID-UNVEIL",
+      "title": "로보티즈, CES 2027에서 국산 휴머노이드 설계 및 코드 공개",
+      "original_title": "",
+      "date": "2026-12-30",
+      "domain": "휴머노이드",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "제품출시",
+      "summary": "로보티즈가 CES 2027에서 첫 단독 부스를 운영하며 국산 휴머노이드 로봇의 설계도와 제어 코드를 공개할 예정입니다. 이번 전시를 통해 기업의 핵심 액추에이터 기술과 휴머노이드 구현 기술을 선보이며 글로벌 시장 진출을 가속화하겠다고 밝혔습니다. 특히 오픈 소스 형태의 공개를 통해 로보틱스 생태계 확장을 도모하겠다는 전략입니다.",
+      "takeaway": "국내 기업의 휴머노이드 핵심 설계 자산 공개를 통해 하드웨어 표준화와 생태계 확산이 기대됩니다.",
+      "source_name": "ZDNet Korea",
+      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBodk1Yc1FiQjBKeXY3OF9ZdUs4REp2N3ViTVZJOU9va05tTW4walJYSWUyU1pTZl9ULUd5RW9zbTNQQlhkeUFvTDZTYWhLVXIxekNfOTlB?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "XPENG-IRON-MASS-PRODUCTION-20261229",
       "title": "XPeng, 휴머노이드 로봇 IRON으로 2027년 1월 양산 시작",
       "original_title": "XPeng CEO says humanoid robots could become more profitable than its cars",

@@ -1083,6 +1083,15 @@ def is_model_unavailable_error(exc: Exception) -> bool:
     return any(m in msg for m in ("404", "not found", "not_found", "unsupported model", "invalid model", "does not exist", "is not supported"))
 
 
+def is_bad_request_error(exc: Exception) -> bool:
+    """Detect HTTP 400 / invalid_request client errors so fallback chain and batch-skip can recover."""
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(
+        m in text
+        for m in ("400", "invalid_request", "invalid argument", "badrequesterror", "createinteractionclienterror")
+    )
+
+
 @contextmanager
 def _wall_clock_timeout(seconds: int) -> Iterator[None]:
     if not hasattr(signal, "SIGALRM"):
@@ -1176,6 +1185,9 @@ def call_gemini_with_retry_and_fallback(
                     time.sleep(10.0 * attempt + random.uniform(0.0, 2.0))
                     continue
                 if is_retryable_api_error(exc):
+                    break
+                if is_bad_request_error(exc):
+                    print(f"[Fallback] {model_name} rejected request with 400 ({err_snippet}); switching model.", flush=True)
                     break
                 raise
     if saw_quota_error:
@@ -1365,7 +1377,7 @@ def main(argv: list[str] | None = None) -> int:
                 succeeded_urls.update(chunk_urls)
                 consecutive_failures = 0
             except Exception as exc:
-                if not (isinstance(exc, QuotaExhaustedError) or is_retryable_api_error(exc)):
+                if not (isinstance(exc, QuotaExhaustedError) or is_retryable_api_error(exc) or is_bad_request_error(exc)):
                     raise
                 failed_batches += 1
                 consecutive_failures += 1

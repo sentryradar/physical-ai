@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "NEUROMEKA-EIR-CE-CERT-20270101",
+      "title": "뉴로메카 산업용 휴머노이드 로봇 에이르 CE 인증 획득",
+      "original_title": "",
+      "date": "2027-01-01",
+      "domain": "휴머노이드",
+      "region": "국내",
+      "source_type": "뉴스",
+      "topic": "실증",
+      "summary": "뉴로메카가 개발한 산업용 휴머노이드 로봇 '에이르(EIR)'가 유럽 연합의 안전 인증인 CE 마크를 획득하였습니다. 이번 인증을 통해 해당 로봇의 안전성과 성능이 국제 표준에 부합함을 검증받았습니다. 뉴로메카는 이를 바탕으로 유럽 시장 진출 및 산업 현장 투입을 본격적으로 추진할 계획입니다.",
+      "takeaway": "CE 인증 획득으로 뉴로메카의 산업용 휴머노이드 로봇의 글로벌 상용화 및 유럽 시장 진출 기반이 마련되었습니다.",
+      "source_name": "전자신문",
+      "source_url": "https://www.etnews.com/tools/image_popup.html?v=bjQ5VkNYY2dLZTZMZFBUbmNzandvWmpGcjBTK1pHYm1CUVRXR0pTMldlYVZkdE5JeGJVUFVVNURJN04rbmhKTWx4dVBjOHAwbzh6V3BUd0JQd2lMSXV4aXl5WU54Q2c2Y1puNDV2ZEJRdHFILzZCbndKZEkzeHlGVXVXMGtYWi85L3lDN3l0WFBpMHN6Y1dNSlBQQXByMm5tbFRBVGh5aHZGSmxTN0NpQnhXYXRwWmwvWitITTdaby9hRTFiMW91c1JSdXEycm9SWmtWcVlVQ0tVMW5uUmducGsvSlZqWS9SYWFQLytCTksrbXRPR0U5WXZ3WXNSQlNNWlBHcFZGMG1FS1d6V25QUVNvNzQ5cUw1S1dRVW5rempZTERibUIwZ0k2OEhxSSt5R3JxK0tzTGdGZUgrTmNleWV5N3hTdmo1S1NJVk5hdlE4TytsS25jNVlRK2tiQ3BXdmhPZnhNeE9Hb0Jib3BWelFHc1JFcVBNK2dOQ1RrMVJPSUZ5QndP",
+      "is_followup": false
+    },
+    {
       "id": "TESLA-OPTIMUS-GEN3-UNVEIL-20261231",
       "title": "테슬라, 자율 제어 기반 옵티머스 3세대 공개",
       "original_title": "",

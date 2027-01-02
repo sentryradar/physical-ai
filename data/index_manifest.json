@@ -1,6 +1,11 @@
 {
   "months": [
     {
+      "ym": "202701",
+      "file": "data/202701_news_index.json",
+      "count": 1
+    },
+    {
       "ym": "202612",
       "file": "data/202612_news_index.json",
       "count": 60
@@ -11,5 +16,5 @@
       "count": 20
     }
   ],
-  "total": 80
+  "total": 81
 }
